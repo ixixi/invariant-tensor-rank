@@ -2347,3 +2347,179 @@ import InvariantTensorRank
 #check InvariantTensorRank.Word.profile_card
 #print InvariantTensorRank.Word.profile_card
 #print axioms InvariantTensorRank.Word.profile_card
+
+#check InvariantTensorRank.Requests.common_base
+#print InvariantTensorRank.Requests.common_base
+#print axioms InvariantTensorRank.Requests.common_base
+
+#check InvariantTensorRank.Requests.largest_width
+#print InvariantTensorRank.Requests.largest_width
+#print axioms InvariantTensorRank.Requests.largest_width
+
+#check InvariantTensorRank.Requests.widthCost
+#print InvariantTensorRank.Requests.widthCost
+#print axioms InvariantTensorRank.Requests.widthCost
+
+#check InvariantTensorRank.Requests.widthCost_pos
+#print InvariantTensorRank.Requests.widthCost_pos
+#print axioms InvariantTensorRank.Requests.widthCost_pos
+
+#check InvariantTensorRank.Requests.width_legs
+#print InvariantTensorRank.Requests.width_legs
+#print axioms InvariantTensorRank.Requests.width_legs
+
+#check InvariantTensorRank.Requests.unlabelled_log
+#print InvariantTensorRank.Requests.unlabelled_log
+#print axioms InvariantTensorRank.Requests.unlabelled_log
+
+#check InvariantTensorRank.Requests.unlabelled_cutoff
+#print InvariantTensorRank.Requests.unlabelled_cutoff
+#print axioms InvariantTensorRank.Requests.unlabelled_cutoff
+
+#check InvariantTensorRank.Requests.unlabelled_limits
+#print InvariantTensorRank.Requests.unlabelled_limits
+#print axioms InvariantTensorRank.Requests.unlabelled_limits
+
+#check InvariantTensorRank.prefix_coordinates
+#print InvariantTensorRank.prefix_coordinates
+#print axioms InvariantTensorRank.prefix_coordinates
+
+#check InvariantTensorRank.Balanced.weight
+#print InvariantTensorRank.Balanced.weight
+#print axioms InvariantTensorRank.Balanced.weight
+
+#check InvariantTensorRank.Balanced.weight_iff
+#print InvariantTensorRank.Balanced.weight_iff
+#print axioms InvariantTensorRank.Balanced.weight_iff
+
+#check InvariantTensorRank.Balanced.Part
+#print InvariantTensorRank.Balanced.Part
+#print axioms InvariantTensorRank.Balanced.Part
+
+#check InvariantTensorRank.Balanced.positions
+#print InvariantTensorRank.Balanced.positions
+#print axioms InvariantTensorRank.Balanced.positions
+
+#check InvariantTensorRank.Balanced.tripartition
+#print InvariantTensorRank.Balanced.tripartition
+#print axioms InvariantTensorRank.Balanced.tripartition
+
+#check InvariantTensorRank.Balanced.onWords
+#print InvariantTensorRank.Balanced.onWords
+#print axioms InvariantTensorRank.Balanced.onWords
+
+#check InvariantTensorRank.Balanced.invariant
+#print InvariantTensorRank.Balanced.invariant
+#print axioms InvariantTensorRank.Balanced.invariant
+
+#check InvariantTensorRank.Balanced.comparison
+#print InvariantTensorRank.Balanced.comparison
+#print axioms InvariantTensorRank.Balanced.comparison
+
+#check InvariantTensorRank.Requests.graph_bounds
+#print InvariantTensorRank.Requests.graph_bounds
+#print axioms InvariantTensorRank.Requests.graph_bounds
+
+#check InvariantTensorRank.Requests.graph_characteristic
+#print InvariantTensorRank.Requests.graph_characteristic
+#print axioms InvariantTensorRank.Requests.graph_characteristic
+
+#check InvariantTensorRank.Requests.labelled_chunks
+#print InvariantTensorRank.Requests.labelled_chunks
+#print axioms InvariantTensorRank.Requests.labelled_chunks
+
+#check InvariantTensorRank.Requests.unlabelled_maxima
+#print InvariantTensorRank.Requests.unlabelled_maxima
+#print axioms InvariantTensorRank.Requests.unlabelled_maxima
+
+#check InvariantTensorRank.Requests.profile_characteristic
+#print InvariantTensorRank.Requests.profile_characteristic
+#print axioms InvariantTensorRank.Requests.profile_characteristic
+
+#check InvariantTensorRank.Requests.remove_labels
+#print InvariantTensorRank.Requests.remove_labels
+#print axioms InvariantTensorRank.Requests.remove_labels
+
+#check InvariantTensorRank.relative_via_profile
+#print InvariantTensorRank.relative_via_profile
+#print axioms InvariantTensorRank.relative_via_profile
+
+#check InvariantTensorRank.Block.unique_coords
+#print InvariantTensorRank.Block.unique_coords
+#print axioms InvariantTensorRank.Block.unique_coords
+
+#check InvariantTensorRank.Block.lift_permutations
+#print InvariantTensorRank.Block.lift_permutations
+#print axioms InvariantTensorRank.Block.lift_permutations
+
+#check InvariantTensorRank.Block.fixWord_bounds
+#print InvariantTensorRank.Block.fixWord_bounds
+#print axioms InvariantTensorRank.Block.fixWord_bounds
+
+#check InvariantTensorRank.Block.coords_bounds
+#print InvariantTensorRank.Block.coords_bounds
+#print axioms InvariantTensorRank.Block.coords_bounds
+
+#check InvariantTensorRank.invariant_power_sum
+#print InvariantTensorRank.invariant_power_sum
+#print axioms InvariantTensorRank.invariant_power_sum
+
+#check InvariantTensorRank.uniform_and_powers
+#print InvariantTensorRank.uniform_and_powers
+#print axioms InvariantTensorRank.uniform_and_powers
+
+#check InvariantTensorRank.content_indicators
+#print InvariantTensorRank.content_indicators
+#print axioms InvariantTensorRank.content_indicators
+
+#check InvariantTensorRank.exact_rows
+#print InvariantTensorRank.exact_rows
+#print axioms InvariantTensorRank.exact_rows
+
+#check InvariantTensorRank.fixed_bundle_extensions
+#print InvariantTensorRank.fixed_bundle_extensions
+#print axioms InvariantTensorRank.fixed_bundle_extensions
+
+#check InvariantTensorRank.bundle_invariant
+#print InvariantTensorRank.bundle_invariant
+#print axioms InvariantTensorRank.bundle_invariant
+
+#check InvariantTensorRank.bundle_by_permutations
+#print InvariantTensorRank.bundle_by_permutations
+#print axioms InvariantTensorRank.bundle_by_permutations
+
+#check InvariantTensorRank.Requests.broadcast_slots
+#print InvariantTensorRank.Requests.broadcast_slots
+#print axioms InvariantTensorRank.Requests.broadcast_slots
+
+#check InvariantTensorRank.Requests.broadcast_reindex
+#print InvariantTensorRank.Requests.broadcast_reindex
+#print axioms InvariantTensorRank.Requests.broadcast_reindex
+
+#check InvariantTensorRank.Requests.broadcast_same_width
+#print InvariantTensorRank.Requests.broadcast_same_width
+#print axioms InvariantTensorRank.Requests.broadcast_same_width
+
+#check InvariantTensorRank.Requests.graph_dyadic
+#print InvariantTensorRank.Requests.graph_dyadic
+#print axioms InvariantTensorRank.Requests.graph_dyadic
+
+#check InvariantTensorRank.Word.taylor_scalar_ne_zero
+#print InvariantTensorRank.Word.taylor_scalar_ne_zero
+#print axioms InvariantTensorRank.Word.taylor_scalar_ne_zero
+
+#check InvariantTensorRank.Tensor.tendsto_rootRank
+#print InvariantTensorRank.Tensor.tendsto_rootRank
+#print axioms InvariantTensorRank.Tensor.tendsto_rootRank
+
+#check InvariantTensorRank.Requests.empty_request
+#print InvariantTensorRank.Requests.empty_request
+#print axioms InvariantTensorRank.Requests.empty_request
+
+#check InvariantTensorRank.Requests.shared_iff_card
+#print InvariantTensorRank.Requests.shared_iff_card
+#print axioms InvariantTensorRank.Requests.shared_iff_card
+
+#check InvariantTensorRank.Requests.unlabelled_sets
+#print InvariantTensorRank.Requests.unlabelled_sets
+#print axioms InvariantTensorRank.Requests.unlabelled_sets

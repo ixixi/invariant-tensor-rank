@@ -83,3 +83,15 @@ public import InvariantTensorRank.UnlabelledUpper
 public import InvariantTensorRank.FiniteRates
 public import InvariantTensorRank.DisjointSwaps
 public import InvariantTensorRank.LogScale
+public import InvariantTensorRank.LogRanks
+public import InvariantTensorRank.LogLimits
+public import InvariantTensorRank.Coordinates
+public import InvariantTensorRank.Balanced
+public import InvariantTensorRank.BlockCoordinates
+public import InvariantTensorRank.BundleExtensions
+public import InvariantTensorRank.GraphComparison
+public import InvariantTensorRank.GraphCoordinates
+public import InvariantTensorRank.PivotDimension
+public import InvariantTensorRank.PowerGrowth
+public import InvariantTensorRank.ProfileRelative
+public import InvariantTensorRank.RequestSets

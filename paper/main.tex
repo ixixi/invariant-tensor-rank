@@ -30,17 +30,17 @@
 \begin{abstract}
 Can one choose rank-one tensors before seeing the tensor to be
 decomposed, yet pay a cost close to its own asymptotic rank?
-We answer this question for tensors on $k$ word spaces fixed by
-permuting the same $N$ positions on every leg. Fix $k$ and the
+We answer this question for tensors fixed by simultaneous permutations
+of the $N$ word positions on all $k$ legs. Fix $k$ and the
 alphabet sizes $d_i$. For every sufficiently large $N$ and each
 choice of letter counts on the legs, the ambient tensor space has
 an ordered rational rank-one basis in which every invariant tensor
 of asymptotic rank $\alpha$ uses only the first
 $\lfloor\alpha^{1+o(1)}\rfloor$ terms.
 The basis works at every threshold and over every field of
-characteristic zero. On full word spaces the corresponding bound
-has the extra factor $\prod_i\binom{N+d_i-1}{N}$, which is necessary
-at $\alpha=1$. Even the individual rank bound without this factor
+characteristic zero. For full word spaces the bound becomes
+$\lfloor L_N\alpha^{1+o(1)}\rfloor$, where
+$L_N=\prod_i\binom{N+d_i-1}{N}$ is necessary at $\alpha=1$. Even the individual rank bound without this factor
 can fail for unrestricted words.
 
 We first compare ordinary and asymptotic rank within a uniform
@@ -88,7 +88,7 @@ Write
  \qquad D=\prod_i d_i,\qquad p_N=\binom{N+D-1}{D-1}.
 \]
 The infimum is over powers of the fixed input $X$, with $N$ held
-constant. We often write $\alpha=\alpha_K(X)$.
+constant. It equals the limit of these roots by Lemma~\ref{lem:geometric}. We often write $\alpha=\alpha_K(X)$.
 
 \subsection{Results}
 
@@ -190,9 +190,10 @@ relate a worst-case exponent to maxima over invariant Specht tensors.
 Bj\"orklund, Kaski, Koana and Nederlof \cite[Theorem 3.3]{BKKN}
 show that the rank and asymptotic rank exponents of the balanced
 tripartitioning sequence coincide. The tensors of that sequence fit
-our prescribed-content setting. The legs index $n$-subsets of a
-$3n$-set and a simultaneous relabelling preserves the partition
-condition. Our comparison controls the rank ratio of each input,
+our prescribed-content setting. Represent each $n$-subset of a
+$3n$-set by its binary word of weight $n$. Simultaneous relabelling
+preserves the condition that each position belongs to exactly one
+of the three subsets. Our comparison controls the rank ratio of each input,
 even far below a maximum. Alman, Conner, Micha{\l}ek and
 Vassilevska Williams \cite[Theorem 1.1]{ACMW} address the comparison
 between asymptotic rank and side length for arbitrary three-leg
@@ -273,9 +274,11 @@ each threshold and extend nested generating sets to an ordered basis.
 \draw[arr] (c.south west)-- ++(-.28,-.27) -| (f.north);
 \draw[arr] (e.south) |- (g.east);
 \end{tikzpicture}
-\caption{The uniform comparison handles large ranks directly and
-also controls products of tensors with shared indices. The incidence
-expansion supplies a dimension bound for ordering the basis.}
+\caption{In characteristic zero, uniform comparison handles large
+ranks and controls mixed products. Incidence counts bound the
+dimension needed to order the basis. For a given short expansion in
+arbitrary characteristic, Proposition~\ref{prop:fixedmix} supplies
+the mixed-product estimate independently.}
 \label{fig:overview}
 \end{figure}
 
@@ -382,7 +385,7 @@ original total degree.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:finite}]
-Start with $F=\varnothing$. If the implication fails, record a
+Set $q=tA$ and start with $F=\varnothing$. If the implication fails, record a
 witness $v,r$ and an index $j$ violating \eqref{eq:conclusion}.
 Adjoin $j$ to $F$. For any finite initial sequence of additions
 choose a positive common multiple $e$ of all sizes in that sequence.
@@ -465,10 +468,16 @@ bounded by one on $B$ and every $r\in\Gamma$ with $0<r\le1$,
 Then $a\in\overline{J^n}$.
 \end{lemma}
 \begin{proof}
-By the valuation-ring criterion for integral dependence
-\cite[Section 10.50]{Stacks}, it suffices
-to put $aZ^n$ in every valuation ring of $\operatorname{Frac}(B[Z])$
-containing $S$. For such a ring take its valuation $w$ and restrict
+Let $T$ be the integral closure of $S$ in $L=\operatorname{Frac}(B[Z])$.
+It suffices to put $x=aZ^n$ in every valuation ring of $L$
+containing $T$. Indeed, if $x\notin T$, then $x\ne0$ and $x^{-1}$
+is a nonunit in $T[x^{-1}]$. Otherwise $x\in T[x^{-1}]$ would give
+a monic equation for $x$ over $T$ after clearing denominators.
+Localize at a maximal ideal containing $x^{-1}$. A valuation ring of
+$L$ dominating this local ring exists by \cite[Lemma 10.50.2]{Stacks}.
+It contains $T$ and excludes $x$.
+
+Take the valuation $w$ of any valuation ring containing $T$ and restrict
 it to $v$ on $B$, keeping the same target $\Gamma\cup\{0\}$.
 When $w(Z)\le1$ the assertion follows from $v(a)\le1$.
 Otherwise put $r=w(Z)^{-1}\in\Gamma$. For $y\in J$ we have
@@ -610,6 +619,9 @@ consecutive parts gives
   \le (R_K(X)+1)^a z^n.
 \]
 The zeroth power is the constant $1$ on the tuple of empty words.
+For $X\ne0$, taking $n$th roots and then letting $z$ decrease to
+$\alpha_K(X)$ gives convergence to the infimum. For $X=0$ all
+positive powers vanish.
 \end{proof}
 
 \begin{lemma}\label{lem:power}
@@ -937,13 +949,14 @@ and the infimum over $a$.
 \end{proof}
 
 \begin{lemma}\label{lem:sum}
-Let $z\ge1$. If $\widetilde R_K(X_j)<z$ for $1\le j\le b$, then
+Let $z\ge1$. If $\widetilde R_K(X_j)\le z$ for $1\le j\le b$, then
 \[
    \widetilde R_K\Big(\sum_{j=1}^b a_j X_j\Big)\le b z
    \qquad(a_j\in K).
 \]
 \end{lemma}
 \begin{proof}
+First suppose all the inequalities are strict.
 Scalar multiplication preserves the strict inequality by applying
 Lemma~\ref{lem:rank} to every power. Absorb the scalars.
 Lemma~\ref{lem:geometric} gives $C_j\ge1$ with
@@ -957,8 +970,8 @@ If index $j$ occurs $n_j$ times, the rank is at most
 \]
 The rank of the whole power is at most $(\prod_j C_j)(bz)^n$.
 Use the elementary fact above with the asymptotic rank of the sum.
-For the same bound under $\widetilde R_K(X_j)\le z$, apply the
-strict case with $z+\xi$ and let $\xi\downarrow0$.
+For the general case, apply the strict case with $z+\xi$ and let
+$\xi\downarrow0$.
 \end{proof}
 
 \section{A common rational subspace in characteristic zero}\label{sec:uniform}
@@ -1735,8 +1748,9 @@ Lemma~\ref{lem:sum} with the common upper bound for the summands.
 The tensor $G_m(2)$ has asymptotic rank at least one. For binary
 widths, reindexing and Lemma~\ref{lem:power} give
 $\alpha_K(G_m(2^t))=\alpha_K(G_m(2))^t$, including $t=0$ by direct
-inspection. Apply Proposition~\ref{prop:graph} before maximizing
-the ordinary ranks.
+inspection. Apply Proposition~\ref{prop:graph} to the term of
+largest ordinary rank, then bound its binary asymptotic rank by
+$\lambda$.
 \end{proof}
 
 The two maxima in the first estimate may be taken independently.
@@ -1938,15 +1952,12 @@ where $3\eta+\eta^2\le4\eta$. The bound at $S_0$ is immediate.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bases}]
-First keep $\varepsilon>0$ fixed. For given contents use the sets of
-Lemma~\ref{lem:layers}. For full word spaces, at each stage take
-the union over all content tuples, extending each generator by zero.
-This preserves rank one by Lemma~\ref{lem:emb} and multiplies the
-cardinality bound by at most $L_N$, the number of content tuples.
-Restricting an input to one tuple of contents preserves invariance and
-does not increase asymptotic rank. The zero extensions of these
-restrictions sum to the full input, so the same stage works for
-every restriction at once.
+Fix $\varepsilon>0$ and use Lemma~\ref{lem:layers} for each content tuple.
+For full words, take the union of the zero extensions at each stage.
+This preserves rank one by Lemma~\ref{lem:emb} and costs at most a
+factor $L_N$. Restriction to each tuple preserves invariance and cannot
+increase asymptotic rank. One stage thus covers all restrictions,
+whose zero extensions sum to the input.
 
 In either setting, with ambient dimension $h$, scan the sets in
 order from $S_0$ to $S_h$. Keep a term precisely when it is
@@ -2006,22 +2017,20 @@ $\alpha_K(W)=2$. In particular $2^{3/2}<3$.
 
 \section*{Formal proofs}
 
-The project address is
-\url{https://github.com/ixixi/invariant-tensor-rank}.
-We use Lean 4.35.0 and Mathlib at revision
+The \href{https://github.com/ixixi/invariant-tensor-rank}{project}
+uses Lean 4.35.0 and Mathlib
 \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
-Run \texttt{lake build} followed by
-\texttt{lake env lean checks/Verify.lean} to build the project
-and print declarations and axiom dependencies. These use only
+Run \texttt{lake build} and \texttt{lake env lean checks/Verify.lean}
+to print declarations and their axiom dependencies, all drawn from
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-Field and value-group quantifiers in the
-formal statements range over arbitrary fixed universes. The estimates in Corollary~\ref{cor:errors}
-are checked in their explicit form, including the cutoff for each
-$\varepsilon$. The project also includes an alternative proof of
-finite selection over infinite fields using valuations along lines. Table~\ref{tab:formal} lists selected results.
+Fields and value groups range over arbitrary fixed universes.
+In Corollary~\ref{cor:errors} we start from the expansion and verify
+the maximal dyadic width, both logarithmic bounds and the cutoff for each
+$\varepsilon$. We also prove finite selection over infinite fields
+using valuations along lines. Table~\ref{tab:formal} gives selected results.
 
-\begin{table}[htbp]
-\centering\small\renewcommand{\arraystretch}{0.96}
+\begin{table}[!t]
+\centering\footnotesize\renewcommand{\arraystretch}{0.95}
 \caption{Selected declarations in the namespace
 \texttt{InvariantTensorRank}.}
 \label{tab:formal}
@@ -2029,9 +2038,11 @@ finite selection over infinite fields using valuations along lines. Table~\ref{t
 \hline
 Statement & Lean declarations\\
 \hline
-Theorem~\ref{thm:bases} & \texttt{ordered\_content}, \texttt{ordered\_words}, \texttt{word\_optimal}\\
-Theorem~\ref{thm:relative} & \texttt{relative}, \texttt{relative\_subspaces}\\
-Theorem~\ref{thm:uniform}, Corollary~\ref{cor:powers} & \texttt{uniform}, \texttt{uniform\_powers}\\
+Theorem~\ref{thm:bases} & \texttt{ordered\_content}, \texttt{ordered\_words}\\
+Theorem~\ref{thm:bases}, coordinates & \texttt{ordered\_transfer}, \texttt{prefix\_coordinates}\\
+Theorem~\ref{thm:bases}, threshold one & \texttt{word\_lower}, \texttt{word\_optimal}\\
+Theorem~\ref{thm:relative} & \texttt{relative\_via\_profile}, \texttt{relative\_subspaces}\\
+Theorem~\ref{thm:uniform}, Corollary~\ref{cor:powers} & \texttt{uniform}, \texttt{uniform\_and\_powers}\\
 Theorem~\ref{cor:generators} & \texttt{all\_lengths}, \texttt{generators}\\
 Theorem~\ref{thm:finite} & \texttt{finite\_tests}, \texttt{homogeneous\_tests}\\
 Theorem~\ref{thm:products} & \texttt{finite\_products}\\
@@ -2040,16 +2051,19 @@ Lemma~\ref{lem:jet} & \texttt{Word.form\_taylor}\\
 Proposition~\ref{prop:rate}, Lemma~\ref{lem:grid} & \texttt{Block.sublevel}, \texttt{Block.grid\_estimate}\\
 Theorem~\ref{thm:point} & \texttt{point}, \texttt{fixed\_growth}\\
 Lemmas~\ref{lem:descent} and~\ref{lem:sum} & \texttt{Tensor.arbitrary\_extension}, \texttt{Tensor.sum\_bound}\\
-Lemmas~\ref{lem:rows} and~\ref{lem:specialize} & \texttt{rational\_rows}, \texttt{Tensor.specialize\_equation}\\
+Lemmas~\ref{lem:rows} and~\ref{lem:specialize} & \texttt{exact\_rows}, \texttt{Tensor.specialize\_equation}\\
 Theorem~\ref{thm:mixed} & \texttt{product\_control}, \texttt{bundle\_control}\\
-Propositions~\ref{prop:fixedmix} and~\ref{prop:graph} & \texttt{fixed\_bundle}, \texttt{Requests.fixed\_graph\_control}\\
+Proposition~\ref{prop:fixedmix} & \texttt{fixed\_bundle}, \texttt{fixed\_bundle\_extensions}\\
 Theorem~\ref{thm:local}, Lemma~\ref{lem:swap-vanishing} & \texttt{Tensor.locality}, \texttt{Tensor.disjoint\_swaps}\\
 Theorem~\ref{thm:incidence} & \texttt{Requests.expansion}\\
 Proposition~\ref{prop:chunks} & \texttt{Requests.unlabelled\_encode}\\
-Proposition~\ref{prop:graph} & \texttt{Requests.rate\_bounds}, \texttt{Requests.graph\_exponent}\\
+Proposition~\ref{prop:graph} & \texttt{Requests.graph\_bounds}, \texttt{Requests.graph\_dyadic}\\
 Proposition~\ref{prop:extract} & \texttt{Requests.unlabelled\_maximal}\\
-Theorem~\ref{thm:leading} & \texttt{Requests.unlabelled\_profile}\\
-Corollary~\ref{cor:errors} & \texttt{Requests.log\_errors}, \texttt{Requests.log\_cutoff}\\
+Theorem~\ref{thm:leading}, arbitrary width & \texttt{Requests.unlabelled\_maxima}\\
+Theorem~\ref{thm:leading}, dyadic width & \texttt{Requests.profile\_characteristic}\\
+Corollary~\ref{cor:errors}, finite bounds & \texttt{Requests.unlabelled\_log}\\
+Corollary~\ref{cor:errors}, cutoff & \texttt{Requests.unlabelled\_cutoff}\\
+Corollary~\ref{cor:errors}, limits & \texttt{Requests.unlabelled\_limits}\\
 Corollary~\ref{cor:poly-support} & \texttt{Requests.polynomial\_expansion}\\
 Lemmas~\ref{lem:small} and~\ref{lem:layers} & \texttt{small\_rows}, \texttt{common\_layers}\\
 Example~\ref{ex:w} & \texttt{Witness.word\_witness}\\

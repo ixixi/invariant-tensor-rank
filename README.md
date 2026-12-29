@@ -42,9 +42,13 @@ The declarations below are in the namespace `InvariantTensorRank`.
 
 - [Ordered.lean](InvariantTensorRank/Ordered.lean) and
   [Interleave.lean](InvariantTensorRank/Interleave.lean) prove
-  `ordered_content`, `ordered_words` and `word_optimal`.
+  `ordered_content` and `ordered_words`. At threshold one, `word_lower`
+  bounds the size of every spanning family from below and
+  `word_optimal` constructs a family attaining the bound.
   [Dual.lean](InvariantTensorRank/Dual.lean) treats the coordinate
-  functionals, and [Witness.lean](InvariantTensorRank/Witness.lean)
+  functionals. [Coordinates.lean](InvariantTensorRank/Coordinates.lean)
+  derives the rounded prefix and the one-based vanishing condition
+  in `prefix_coordinates`. [Witness.lean](InvariantTensorRank/Witness.lean)
   verifies the counterexample.
 - [Sharp.lean](InvariantTensorRank/Sharp.lean) proves finite
   selection of Taylor tests over arbitrary fields.
@@ -54,7 +58,17 @@ The declarations below are in the namespace `InvariantTensorRank`.
   and [AllLengths.lean](InvariantTensorRank/AllLengths.lean) give
   `uniform` and `all_lengths`. [Product.lean](InvariantTensorRank/Product.lean)
   proves `product_control` for independent groups of positions in
-  characteristic zero.
+  characteristic zero. [BundleExtensions.lean](InvariantTensorRank/BundleExtensions.lean)
+  handles all extension fields of one fixed list of tensors.
+- [BlockCoordinates.lean](InvariantTensorRank/BlockCoordinates.lean)
+  proves uniqueness of the block function and obtains a single
+  starting length for both the uniform comparison and the root
+  estimate in `uniform_and_powers`.
+  [PowerGrowth.lean](InvariantTensorRank/PowerGrowth.lean)
+  proves convergence of the roots and nonvanishing of the Taylor
+  factor in characteristic zero. [PivotDimension.lean](InvariantTensorRank/PivotDimension.lean)
+  gives the sharper bound r z with r equal to the dimension of the
+  actual sublevel span, together with the common equations.
 - [Locality.lean](InvariantTensorRank/Locality.lean) and
   [Multiplicity.lean](InvariantTensorRank/Multiplicity.lean) give
   short incidence expansions for low ranks in characteristic zero.
@@ -62,9 +76,35 @@ The declarations below are in the namespace `InvariantTensorRank`.
   conditions of Section 13, [Unlabelled.lean](InvariantTensorRank/Unlabelled.lean)
   and [UnlabelledProfile.lean](InvariantTensorRank/UnlabelledProfile.lean)
   give uniqueness and rank estimates in arbitrary characteristic.
-  [LogScale.lean](InvariantTensorRank/LogScale.lean) bounds both
-  logarithmic errors. [Relative.lean](InvariantTensorRank/Relative.lean)
+  [RequestSets.lean](InvariantTensorRank/RequestSets.lean) identifies
+  the unlabelled count with the number of admissible families of
+  sets of positions.
+  [GraphComparison.lean](InvariantTensorRank/GraphComparison.lean)
+  selects both maximizing terms in `Requests.unlabelled_maxima`.
+  The terms can be chosen independently. For a dyadic width,
+  `Requests.profile_characteristic` maximizes the binary asymptotic
+  rank before taking its power, with one constant for all fields of
+  the given characteristic. [GraphCoordinates.lean](InvariantTensorRank/GraphCoordinates.lean)
+  proves that changing the index alphabet or dummy symbol at fixed
+  width preserves both ranks.
+- [LogRanks.lean](InvariantTensorRank/LogRanks.lean) proves
+  `Requests.unlabelled_log` and `Requests.unlabelled_cutoff` from the
+  expansion in Corollary 13.3. It chooses a common base field for
+  the characteristic, selects the largest admissible dyadic width
+  (possibly one) and applies the logarithmic conversion in
+  [LogScale.lean](InvariantTensorRank/LogScale.lean). The resulting
+  error bounds include an explicit cutoff for each ε > 0.
+  [LogLimits.lean](InvariantTensorRank/LogLimits.lean) proves both
+  asymptotic estimates for sequences in `Requests.unlabelled_limits`,
+  allowing the fields to vary with the length.
+  [FiniteRates.lean](InvariantTensorRank/FiniteRates.lean) gives
+  `Requests.polynomial_expansion` and `Requests.finite_rates`.
+  [Relative.lean](InvariantTensorRank/Relative.lean)
   proves `relative` and `relative_subspaces` in characteristic zero.
+  [ProfileRelative.lean](InvariantTensorRank/ProfileRelative.lean)
+  gives the proof in Section 14 via the unlabelled expansion and
+  Theorem 13.2. [Balanced.lean](InvariantTensorRank/Balanced.lean)
+  applies the comparison to balanced tripartitioning.
 
 ## Verification
 

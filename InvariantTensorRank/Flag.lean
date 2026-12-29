@@ -73,17 +73,22 @@ theorem ordered_basis (S : ℕ → Finset ((∀ i, I i) → ℚ)) (hm : Monotone
         rationalSpan K (S j) ≤ rationalSpan K (initial B (S j).card) := by
   let A := (∀ i, I i) → ℚ
   obtain ⟨b,hb,hi,hs⟩ := flag_selection S hm n
+  let e₀ := Pi.basisFun ℚ (∀ i, I i)
+  have he₀ (x : ∀ i, I i) : rank (e₀ x) = 1 := by
+    have hne : e₀ x ≠ 0 := e₀.ne_zero x
+    refine le_antisymm (Tensor.rank_le ?_)
+      (Nat.one_le_iff_ne_zero.mpr (mt (rank_zero_iff _).mp hne))
+    refine ⟨fun _ => 1,fun _ i y => if y = x i then 1 else 0,fun y => ?_⟩
+    simp [e₀,Pi.basisFun_apply,Pi.single_apply,Finset.prod_boole,← funext_iff]
   obtain ⟨a,ha,hba,ht,hli⟩ := exists_linearIndepOn_id_extension hi
-    (show b ⊆ {y | rank y = 1} from fun y hy => hp n y (hb hy))
+    (show b ⊆ b ∪ Set.range e₀ from Set.subset_union_left)
+  have hpure (x : a) : rank x.val = 1 := by
+    rcases ha x.property with hy|⟨y,hy⟩
+    · exact hp n _ (hb hy)
+    · rw [← hy]; exact he₀ y
   have htop : ⊤ ≤ Submodule.span ℚ (Set.range ((↑) : a → A)) := by
-    rw [Subtype.range_coe]
-    intro x _
-    obtain ⟨s,_,h1,hs⟩ := pure_cover.{0} x
-    have aux := hs ℚ
-    change x ∈ Submodule.span ℚ (id '' (s : Set A)) at aux
-    rw [Set.image_id] at aux
-    exact Submodule.span_le.mpr (show (s : Set A) ⊆ Submodule.span ℚ a from
-      fun y hy => ht (h1 y hy)) aux
+    rw [Subtype.range_coe,← e₀.span_eq]
+    exact Submodule.span_le.mpr (fun _ hx => ht (Or.inr hx))
   let E := Module.Basis.mk (show LinearIndependent ℚ ((↑) : a → A) from hli) htop
   let _ : Fintype a := (LinearIndependent.set_finite_of_isNoetherian hli).fintype
   have he : Fintype.card a = Fintype.card (∀ i, I i) :=
@@ -101,7 +106,7 @@ theorem ordered_basis (S : ℕ → Finset ((∀ i, I i) → ℚ)) (hm : Monotone
     · intro hle
       exact hm hle ((Nat.find_spec (h (f i).val)).resolve_right (not_lt.mpr (hle.trans hj)))
     exact fun hy => Nat.find_min' _ (Or.inl hy)
-  refine ⟨B,fun i => hB i ▸ ha (f i).property,fun j hj K _ _ => ?_⟩
+  refine ⟨B,fun i => hB i ▸ hpure (f i),fun j hj K _ _ => ?_⟩
   apply span_extend (S j) (initial B (S j).card) K id
   intro y hy
   rw [Set.image_id]
