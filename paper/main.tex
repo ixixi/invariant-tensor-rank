@@ -8,7 +8,7 @@
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
 \newcommand{\PaperTitle}{Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors}
-\newcommand{\VersionDate}{December 29, 2026}
+\newcommand{\VersionDate}{December 30, 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries \PaperTitle}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
@@ -30,27 +30,29 @@
 \begin{abstract}
 Can one choose rank-one tensors before seeing the tensor to be
 decomposed, yet pay a cost close to its own asymptotic rank?
-We answer this question for tensors fixed by simultaneous permutations
-of the $N$ word positions on all $k$ legs. Fix $k$ and the
-alphabet sizes $d_i$. For every sufficiently large $N$ and each
-choice of letter counts on the legs, the ambient tensor space has
-an ordered rational rank-one basis in which every invariant tensor
-of asymptotic rank $\alpha$ uses only the first
-$\lfloor\alpha^{1+o(1)}\rfloor$ terms.
-The basis works at every threshold and over every field of
-characteristic zero. For full word spaces the bound becomes
-$\lfloor L_N\alpha^{1+o(1)}\rfloor$, where
-$L_N=\prod_i\binom{N+d_i-1}{N}$ is necessary at $\alpha=1$. Even the individual rank bound without this factor
-can fail for unrestricted words.
+We consider tensors invariant under simultaneous permutations of
+$N$ word positions on $k$ legs. Fix $k\ge2$ and alphabet sizes $d_i\ge1$.
+For all sufficiently large $N$ and any prescribed letter counts on
+the legs, the ambient space has an ordered rational rank-one basis.
+Every invariant tensor of asymptotic rank $\alpha$ uses only the first
+$\lfloor\alpha^{1+o(1)}\rfloor$ terms. The basis works at every threshold
+over every field of characteristic zero. The $o(1)$ is uniform in the
+tensor, contents and field as $N\to\infty$.
+For full word spaces the bound is $\lfloor L_N\alpha^{1+o(1)}\rfloor$,
+where $L_N=\prod_i\binom{N+d_i-1}{N}$ counts content tuples.
+At $\alpha\le1$ the minimum size of a common spanning set is $L_N$.
+For individual tensors the bound $R\le\alpha^{1+o(1)}$ can fail on
+full words, as examples with ordinary rank $R=3$ and $\alpha=2$ show.
 
-We first compare ordinary and asymptotic rank within a uniform
-factor $2^{o(N)}$, allowing both the tensor and the field to vary
-with $N$. The proof selects finitely many Taylor tests,
-translates their coefficients into operations on blocks of letters
-and specializes the resulting equations across fields. To handle
-slow growth we expand in incidence counts and recover their shared
-indices by local signed sums. This gives a finite-size estimate of
-both ranks and supplies the small subspaces used to order the basis.
+We prove $R\le 2^{o(N)}\alpha$ for invariant tensors on full words,
+allowing both the tensor and the characteristic-zero field to vary with $N$.
+Finitely many Taylor coefficients reduce the comparison to
+growth estimates for fixed tensors. Specialization transfers the
+resulting equations across fields. For prescribed contents and slowly
+growing $\alpha$, we count letter patterns at shared positions.
+Local signed sums recover the shared indices, giving bounds on both
+ranks. The expansion also bounds the dimension of the span below each
+threshold, which lets us order the basis.
 \end{abstract}
 
 \section{Introduction}
@@ -59,12 +61,10 @@ The rank of a tensor measures the length of a shortest decomposition
 into pure tensors. Taking many copies together can reduce the cost
 per copy. For one fixed tensor, asymptotic rank describes the resulting
 exponential growth. What if the tensor itself changes with the number
-of positions? Kronecker powers have a symmetry that survives many
-changes of input. A common permutation of the positions on all legs
-fixes every power, as well as every linear combination of such powers.
-We ask how much this symmetry alone controls the cost of decomposing
-a \emph{single} input. We also ask whether the decompositions can
-share their rank-one terms.
+of positions? Permuting the copies simultaneously on all legs fixes
+every Kronecker power and hence every linear combination of such powers.
+How much does this symmetry alone control the cost of decomposing
+a \emph{single} input? Can the decompositions share their rank-one terms?
 
 Fix $k\ge2$ and alphabets $I_i$ of sizes $d_i\ge1$, $1\le i\le k$.
 A word of length $N$ on leg $i$ belongs to $I_i^N$.
@@ -87,62 +87,60 @@ Write
  \alpha_K(X)=\widetilde R_K(X)=\inf_{m\ge1}R_K(X^{\boxtimes m})^{1/m},
  \qquad D=\prod_i d_i,\qquad p_N=\binom{N+D-1}{D-1}.
 \]
-The infimum is over powers of the fixed input $X$, with $N$ held
-constant. It equals the limit of these roots by Lemma~\ref{lem:geometric}. We often write $\alpha=\alpha_K(X)$.
+Here $N$ stays fixed as $m\to\infty$. The roots converge to the
+infimum by Lemma~\ref{lem:geometric}. We abbreviate $\alpha=\alpha_K(X)$.
 
 \subsection{Results}
 
 \begin{theorem}[Ordered bases]\label{thm:bases}
-For each of the following settings there is a positive sequence
-$\delta_N\to0$, depending only on $k,d_1,\ldots,d_k$.
-For all sufficiently large $N$, and for every choice of contents
-in the first setting, there is an ordered basis $(B_j)_{j=1}^h$
-of $V(U,\mathbb Q)$ consisting of tensors of rank one over $\mathbb Q$.
+Take prescribed contents ($U_i=\Omega_i$ for all $i$) or full words
+($U_i=I_i^N$ for all $i$). In each setting there are $N_0$ and a
+positive sequence $\delta_N\to0$ depending only on $k,d_1,\ldots,d_k$.
+For every $N\ge N_0$ and, in the first setting, for every choice of contents,
+$V(U,\mathbb Q)$ has an ordered basis $B_1,\ldots,B_M$ of rational
+rank-one tensors, where $M=\dim_{\mathbb Q} V(U,\mathbb Q)$.
 For every field $K$ of characteristic zero and every invariant
-$X\in V(U,K)$, the coordinates of $X$ in the scalar extension of
-this basis vanish for
+$X\in V(U,K)$, the coordinates in the extended basis vanish for
 \[
   j >
   \begin{cases}
-    \alpha_K(X)^{1+\delta_N} & (U_i=\Omega_i\text{ on all legs}),\\[2pt]
-    L_N\alpha_K(X)^{1+\delta_N} & (U_i=I_i^N\text{ on all legs}),
+    \alpha_K(X)^{1+\delta_N} & \text{for prescribed contents},\\[2pt]
+    L_N\alpha_K(X)^{1+\delta_N} & \text{for full words},
   \end{cases}
   \qquad L_N=\prod_i\binom{N+d_i-1}{N}.
 \]
-The coordinates are given by fixed rational linear forms in the
-entries of $X$. For all sufficiently large $N$ in the second setting,
-exactly $L_N$ common generators are necessary and sufficient at $\alpha_K(X)\le1$.
+The coordinates are fixed rational linear forms in the entries of $X$.
+For full words, the first $L_N$ tensors suffice at $\alpha_K(X)\le1$.
+Any set whose $K$-span contains all such invariant tensors must
+have at least $L_N$ elements.
 \end{theorem}
 
-The order precedes the field, the input and the threshold.
-For instance, for any real $u\ge1$ the same initial segment with
-$\alpha_K(X)$ replaced by $u$ works throughout the corresponding
-sublevel set. If a bound exceeds the dimension, take the whole basis.
-The basis elements need not be invariant. We give no effective
-bound on the starting length or algorithm for finding the basis.
+The order precedes the field, the input and the threshold. For any
+real $u\ge1$, replacing $\alpha_K(X)$ by $u$ gives one prefix for
+the entire sublevel set, capped at the dimension. The basis elements
+need not be invariant. We give no effective bound on $N_0$ or
+algorithm for finding the basis.
 
 \begin{theorem}[Relative comparison]\label{thm:relative}
 For every $\varepsilon>0$ there is $N_0$ such that for every $N\ge N_0$,
 every choice of contents, every field $K$ of characteristic zero
 and every invariant $X\in V(\Omega,K)$,
 \[
-                       R_K(X)\le\alpha_K(X)^{1+\varepsilon}.
+  R_K(X)\le\alpha_K(X)^{1+\varepsilon}.
 \]
 The estimate also holds for a tensor on subspaces of the individual
 legs if its image in $V(\Omega,K)$ is invariant.
 \end{theorem}
 
-For the subspace assertion the maps on the legs need only be
-injective. In particular it applies to invariant tensors on
-submodules. On the full spaces there are invariant
-three-leg tensors of ordinary rank $3$ and asymptotic rank $2$
-for every $N\ge1$, already over two-letter alphabets
-(Example~\ref{ex:w}). Thus even the individual comparison fails
-there for $\varepsilon=1/2$.
+Any injective maps on the legs suffice, in particular inclusions
+of submodules. Over every field of characteristic zero and for each $N\ge1$,
+Example~\ref{ex:w} gives an invariant three-leg tensor $W$ on full binary
+word spaces with $R_K(W)=3$ and $\alpha_K(W)=2$. Thus the individual bound fails for $\varepsilon=1/2$.
 
-We prove Theorem~\ref{thm:relative} before constructing the bases.
-For rapidly growing $\alpha$ we use the following comparison, which
-also applies to full word spaces.
+For prescribed contents the prefix bound implies the rank bound,
+since each basis tensor has rank one. We prove Theorem~\ref{thm:relative}
+first and use it to construct the bases. For large $\alpha$ we use
+the following estimate on full words.
 
 \begin{theorem}[Uniform comparison]\label{thm:uniform}
 For every $\varepsilon>0$ there exists $N_0\ge1$ such that for every
@@ -154,7 +152,8 @@ $X\in P_N(K)$,
 \end{theorem}
 
 \begin{corollary}[Uniformity for powers]\label{cor:powers}
-With the same $N_0$, every tensor $T\in\bigotimes_i K^{I_i}$
+For $\varepsilon>0$ and $N_0$ as in Theorem~\ref{thm:uniform},
+every tensor $T\in\bigotimes_i K^{I_i}$
 over any field of characteristic zero satisfies
 $R_K(T^{\boxtimes N})^{1/N}\le 2^\varepsilon\alpha_K(T)$
 for $N\ge N_0$. Both $T$ and $K$ may vary with $N$.
@@ -165,8 +164,8 @@ lies in $P_N(K)$. Apply Theorem~\ref{thm:uniform} and use $\alpha_K(T^{\boxtimes
 from Lemma~\ref{lem:power}.
 \end{proof}
 
-We obtain Theorem~\ref{thm:uniform} from a common generating set.
-Here $p_N=\dim P_N(K)$, as we verify in Section~\ref{sec:uniform}.
+We derive Theorem~\ref{thm:uniform} from common generators.
+Here $p_N=\dim P_N(K)$ by Section~\ref{sec:uniform}.
 
 \begin{theorem}[Common rational generators]\label{cor:generators}
 There are positive integers $c_N=2^{o(N)}$ with the following
@@ -177,10 +176,9 @@ their images under $\mathbb Q\hookrightarrow K$ span a space
 containing all $X\in P_N(K)$ with $\alpha_K(X)\le u$.
 \end{theorem}
 
-Here the set can depend on $u$. We display $p_N^2$ separately to
-show the cost of descending a space of dimension at most $p_N$ to
-$\mathbb Q$. This polynomial factor is absorbed by $2^{o(N)}$.
-Theorem~\ref{thm:bases} will require a finer descent for low ranks.
+The set may depend on $u$. The factor $p_N^2$ records the cost of
+descent to $\mathbb Q$ and is absorbed by $2^{o(N)}$.
+For Theorem~\ref{thm:bases} we need a finer descent at low ranks.
 
 \subsection{Relation to earlier work}
 
@@ -188,34 +186,38 @@ Kaski and Micha{\l}ek \cite[Lemma 17 and Corollary 38, LIPIcs version]{KM}
 bound ranks using the largest rank in a composition basis and
 relate a worst-case exponent to maxima over invariant Specht tensors.
 Bj\"orklund, Kaski, Koana and Nederlof \cite[Theorem 3.3]{BKKN}
-show that the rank and asymptotic rank exponents of the balanced
-tripartitioning sequence coincide. The tensors of that sequence fit
-our prescribed-content setting. Represent each $n$-subset of a
-$3n$-set by its binary word of weight $n$. Simultaneous relabelling
-preserves the condition that each position belongs to exactly one
-of the three subsets. Our comparison controls the rank ratio of each input,
-even far below a maximum. Alman, Conner, Micha{\l}ek and
-Vassilevska Williams \cite[Theorem 1.1]{ACMW} address the comparison
-between asymptotic rank and side length for arbitrary three-leg
-tensors.
+prove equality of rank and asymptotic rank exponents for balanced
+tripartitioning. Encoding $n$-subsets of a $3n$-set by binary words
+of weight $n$ puts their tensors in Theorem~\ref{thm:relative} in
+characteristic zero, since simultaneous relabelling preserves
+tripartitions. Our bound applies to each input, even far below a
+maximum. Alman, Conner, Micha{\l}ek and Vassilevska Williams
+\cite[Theorem 1.1]{ACMW} compare asymptotic rank with side length
+for arbitrary three-leg tensors.
+
+For disjoint triples of sets of fixed sizes, Bharadwaj
+\cite[Theorem 4.1]{Bharadwaj} determines the common growth exponent
+of both ranks over a fixed field via rectangular matrix multiplication.
+The admissible patterns depend on whether the characteristic is two.
+Theorem~\ref{thm:leading} bounds both ranks at finite $N$ for a given
+short incidence expansion on $k$ legs. The letter counts may vary with $N$.
+The bounds involve the ranks of tensors that share indices among
+participating legs.
 
 Christandl et al.\ \cite[Theorems 1.2, 2.2 and Lemma 2.3, arXiv version]{CHNVZ}
-study closed sublevel sets in a fixed format and spans of powers
-of points in a closure. The spanning argument can select different
-points for different powers. Individual growth estimates for the
-selected points do not supply a common starting length. Our first
-step is to replace the moving family by a finite list, allowing a
-small loss of degree. For low ranks we need an additional argument
-that detects a shared index even in the presence of cancellations.
+study closed sublevel sets in a fixed format and spans of powers of
+points in a closure. Their spanning argument may select different
+points for different powers, so individual growth estimates give
+no common threshold $N_0$. We reduce to a finite list at the cost
+of a small loss of degree.
 
 \subsection{How the proofs fit together}
 
-Group positions into blocks of a fixed length. Within a block,
-only the counts of the joint letters in $\prod_i I_i$ matter.
-Treat each possible vector of counts as one new letter. After
-compression, a tensor symmetric in its blocks is encoded by a
-homogeneous polynomial in one variable per new letter.
-Figure~\ref{fig:overview} shows the two uses of uniform comparison. The table describes the first step.
+Figure~\ref{fig:overview} outlines the proof. Group positions into
+blocks of fixed length. Treat the counts of joint letters in
+$\prod_i I_i$ within a block as one new letter. Symmetric functions
+of these letters give homogeneous forms, with one variable per new letter.
+The table relates these descriptions.
 
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
@@ -229,28 +231,25 @@ Group factors in a product & Multiply forms & Lemma~\ref{lem:ordered}\\
 \end{tabular}
 \end{center}
 
-For symmetric block functions, passing to polynomial coefficients
-in the first two rows introduces counting factors. These are
-nonzero in characteristic zero (Lemmas~\ref{lem:recover}
-and~\ref{lem:jet}).
+For symmetric block functions the first two rows introduce counting
+factors, invertible in characteristic zero (Lemmas~\ref{lem:recover}
+and~\ref{lem:jet}). Grouping repeated factors before symmetrizing
+lets us pay each fixed tensor's growth constant only once. A finite
+grid of growth bounds gives the comparison over a fixed field.
+Over $\overline{\mathbb Q}$ we select rational vectors spanning
+the relevant subspace. We transfer their coordinate equations by
+specialization and decompose the vectors over $\mathbb Q$.
 
-The finite list of forms produces finitely many fixed tensors at
-each growth bound. Grouping repeated factors before symmetrizing
-lets us pay the constant in each tensor's growth estimate just
-once. A finite grid of growth bounds gives the comparison over a
-fixed field. Over $\overline{\mathbb Q}$ we
-select rational vectors spanning the subspace of interest. We
-transfer their coordinate equations by specialization and decompose
-the rational vectors over $\mathbb Q$.
-
-For prescribed contents, a small asymptotic rank forces
-low-dimensional flattenings. These yield a short expansion in
-counts of patterns of letters at common positions. Each pattern
-comes with one index copied to its participating legs. Local signed
-sums recover the shared indices of a maximal term from the full
-input. This gives lower bounds to match the cost of the expansion.
-Finally we bound the dimension of the span of the inputs below
-each threshold and extend nested generating sets to an ordered basis.
+For prescribed contents, small asymptotic rank forces
+low-dimensional flattenings. Averaging in characteristic zero
+then gives an expansion in counts of letter patterns at common
+positions. The bound on the number of requests for these patterns applies
+to each term separately.
+Local signed sums recover the indices shared by the legs of a maximal
+term, even in the presence of cancellations. Corollaries~\ref{cor:errors}
+and~\ref{cor:poly-support} describe the leading terms and the patterns
+needed for polynomial growth. To order the basis we bound the
+dimension of the span below each threshold and extend nested generating sets.
 
 \begin{figure}[htbp]
 \centering
@@ -267,18 +266,18 @@ each threshold and extend nested generating sets to an ordered basis.
 \node[box] (g) at (0,-3.3) {Ordered bases\\(\S15)};
 \draw[arr] (a)--(b);
 \draw[arr] (b)--(c);
-\draw[arr] (c)--(d);
+\draw[arr,dashed] (c)--(d);
 \draw[arr] (d)--(e);
 \draw[arr] (e)--(f);
 \draw[arr] (f)--(g);
-\draw[arr] (c.south west)-- ++(-.28,-.27) -| (f.north);
+\draw[arr] ([xshift=-8mm]c.south) -- ++(0,-.32) -| (f.north);
 \draw[arr] (e.south) |- (g.east);
 \end{tikzpicture}
-\caption{In characteristic zero, uniform comparison handles large
-ranks and controls mixed products. Incidence counts bound the
-dimension needed to order the basis. For a given short expansion in
-arbitrary characteristic, Proposition~\ref{prop:fixedmix} supplies
-the mixed-product estimate independently.}
+\caption{Uniform comparison handles large ranks in Proposition~\ref{prop:dense}.
+Proposition~\ref{prop:fixedmix} supplies the mixed-product bound independently
+in every characteristic. The dashed arrow gives the alternative via
+Theorem~\ref{thm:mixed} in characteristic zero. Section~\ref{sec:bases}
+also uses the descent argument of Section~\ref{sec:uniform}.}
 \label{fig:overview}
 \end{figure}
 
@@ -315,15 +314,15 @@ If $d\ge1$ and all $f_i$ are homogeneous of degrees $s_i$, one can
 take $|F|\le(tA+1)^{d-1}$.
 \end{theorem}
 
-The number of indices is bounded even though their degrees can be
-arbitrarily large. No bound on the largest selected degree is implied.
-A test at order zero controls the value at the centre. The other
-tests control what happens when we translate, while the order cutoff
-will limit how many blocks we fix on the tensor side.
+Theorem~\ref{thm:finite} bounds the number of indices selected and gives no
+bound on their largest degree. The order-zero test controls $v(f_i)$ directly. Higher
+orders probe $f_i(x+y)$, and the cutoff limits the fraction of
+blocks we fix on the tensor side.
 
 \subsection{A valuation after translation}
 
-Given $0<c\le1$ in $\Gamma$, set
+We use Gauss weights to combine all Taylor coefficients into a single valuation.
+For $0<c\le1$ in $\Gamma$, set
 \[
  w_c\left(\sum_\alpha b_\alpha y^\alpha\right)
        =\max_\alpha v(b_\alpha)c^{|\alpha|},\qquad
@@ -388,7 +387,7 @@ original total degree.
 Set $q=tA$ and start with $F=\varnothing$. If the implication fails, record a
 witness $v,r$ and an index $j$ violating \eqref{eq:conclusion}.
 Adjoin $j$ to $F$. For any finite initial sequence of additions
-choose a positive common multiple $e$ of all sizes in that sequence.
+choose a positive common multiple $e$ of the integers $s_i$ in that sequence.
 At this one scale assign to each chosen index the space
 \[
                      U_i=f_i^{qe/s_i}H_e\subseteq H_{(q+1)e}.
@@ -423,7 +422,7 @@ following properties. Form the finite list
 \[
  \mathcal G=(D_\alpha f_i)_{i\in F,\ A|\alpha|\le s_i,\ D_\alpha f_i\ne0}.
 \]
-Each $g\in\mathcal G$ has positive degree dividing $L$.
+Each $g\in\mathcal G$ has positive degree, and $L$ is a common multiple of these degrees.
 For any $j\in I$ put
 \[
  m=s_j,\qquad n=\left\lfloor\frac{(t-1)m}{tL}\right\rfloor,
@@ -468,13 +467,13 @@ bounded by one on $B$ and every $r\in\Gamma$ with $0<r\le1$,
 Then $a\in\overline{J^n}$.
 \end{lemma}
 \begin{proof}
-Let $T$ be the integral closure of $S$ in $L=\operatorname{Frac}(B[Z])$.
-It suffices to put $x=aZ^n$ in every valuation ring of $L$
+Let $T$ be the integral closure of $S$ in $L_0=\operatorname{Frac}(B[Z])$.
+It suffices to put $x=aZ^n$ in every valuation ring of $L_0$
 containing $T$. Indeed, if $x\notin T$, then $x\ne0$ and $x^{-1}$
 is a nonunit in $T[x^{-1}]$. Otherwise $x\in T[x^{-1}]$ would give
 a monic equation for $x$ over $T$ after clearing denominators.
 Localize at a maximal ideal containing $x^{-1}$. A valuation ring of
-$L$ dominating this local ring exists by \cite[Lemma 10.50.2]{Stacks}.
+$L_0$ dominating this local ring exists by \cite[Lemma 10.50.2]{Stacks}.
 It contains $T$ and excludes $x$.
 
 Take the valuation $w$ of any valuation ring containing $T$ and restrict
@@ -599,19 +598,20 @@ for a substitution.
 \end{proof}
 
 \begin{lemma}\label{lem:geometric}
-Local substitutions cannot increase $\widetilde R_K$. For $X\ne0$,
-$1\le\widetilde R_K(X)\le R_K(X)$. If $z\ge1$ and
-$z>\widetilde R_K(X)$, there is a constant $C=C(X,z)\ge1$ such that
+Local substitutions cannot increase $\alpha_K$. For $X\ne0$,
+$1\le\alpha_K(X)\le R_K(X)$. If $z\ge1$ and
+$z>\alpha_K(X)$, there is a constant $C=C(X,z)\ge1$ such that
 \[
   R_K(X^{\boxtimes n})\le C z^n\qquad(n\ge0).
 \]
+In particular, $R_K(X^{\boxtimes n})^{1/n}\to\alpha_K(X)$ as $n\to\infty$.
 \end{lemma}
 \begin{proof}
 Substitution acts separately on every copy. All powers of a nonzero
 tensor have a nonzero entry, obtained by repeating any nonzero entry.
-Use the first power for the upper bound. For the last assertion,
+Use the first power for the upper bound. For the geometric estimate,
 choose $a\ge1$ with $R_K(X^{\boxtimes a})<z^a$ by the infimum.
-Write $n=aq+r$ with $0\le r<a$. Splitting the local words into
+This gives no bound on $a$. Write $n=aq+r$ with $0\le r<a$. Splitting the local words into
 consecutive parts gives
 \[
   R_K(X^{\boxtimes n})
@@ -657,7 +657,7 @@ $m$ blocks. For any $0\le b\le m$ and $w\in \mathcal S_h^b$, define
 $p_w(v)=p(v,w)$. Then
 \[
   R_K(\mathcal L p_w)\le R_K(X),\qquad
-  \widetilde R_K(\mathcal L p_w)\le\widetilde R_K(X).
+  \alpha_K(\mathcal L p_w)\le\alpha_K(X).
 \]
 \end{proposition}
 \begin{proof}
@@ -698,7 +698,7 @@ functions used to specify the span.
 \begin{lemma}\label{lem:tail}
 Let $X\in P_{a+r}(K)$, and write $X_y$ for the coefficient tensor
 obtained by fixing the last $r$ joint letters to $y\in\mathcal A^r$.
-Then $X_y\in P_a(K)$ and $\widetilde R_K(X_y)\le\widetilde R_K(X)$.
+Then $X_y\in P_a(K)$ and $\alpha_K(X_y)\le\alpha_K(X)$.
 Moreover,
 \[
    R_K(X)\le\sum_{y\in\mathcal A^r}R_K(X_y).
@@ -716,18 +716,16 @@ each entry.
 
 \section{From polynomial products to rank}\label{sec:transfer}
 
-Let $\mathcal S=\mathcal S_h$ denote the block profiles. For
-$w\in\mathcal S^m$ put
-$a(w)_s=|\{j:w_j=s\}|$ for $s\in\mathcal S$. This vector counts
-block profiles in $w$.
-For any function $p:\mathcal S^m\to K$ define the homogeneous form
+Let $\mathcal S=\mathcal S_h$ be the block profiles. For
+$w\in\mathcal S^m$ put $a(w)_s=|\{j:w_j=s\}|$ for $s\in\mathcal S$.
+For $p:\mathcal S^m\to K$ define the homogeneous form in $K[x_s:s\in\mathcal S]$
 \[
   F(p)=\sum_{w\in\mathcal S^m}p(w)x^{a(w)}.
 \]
 Call $p$ an \emph{ordered representative} of $F(p)$ and measure
 its rank by $R_K(\mathcal Lp)$. The representative need not be
-symmetric. This freedom will let us
-choose an order of multiplication that keeps the rank small.
+symmetric. We can therefore group copies of each factor into one
+Kronecker power before symmetrizing (Proposition~\ref{prop:rate}).
 
 \begin{lemma}\label{lem:recover}
 Suppose $\operatorname{char} K=0$, and $p$ is symmetric.
@@ -806,7 +804,7 @@ such that
 For each $1\le z\le\delta^t$ there is $C=C(K,I_i,h,\delta,t,z)\ge1$
 such that
 for every $m\ge1$ and every symmetric $p:\mathcal S^m\to K$ with
-$\widetilde R_K(\mathcal Lp)\le z^m$,
+$\alpha_K(\mathcal Lp)\le z^m$,
 \[
   R_K(\mathcal Lp)\le C (z\delta^4)^m.
 \]
@@ -824,8 +822,8 @@ $s+n$ and $|a|=n$. Since $(t+1)n\le s+n$, we have $tn\le s$.
 Choose $w$ with $a(w)=a$. By Proposition~\ref{prop:coords} and the
 same local substitution for any block function,
 \[
-  \widetilde R_K(\mathcal Lp_w)\le z^{s+n}
-   \le z^s\delta^{tn} < (z\delta^2)^s.
+  \alpha_K(\mathcal Lp_w)\le z^{s+n}
+   \le z^s\delta^{tn}\le z^s\delta^s < (z\delta^2)^s.
 \]
 Lemma~\ref{lem:geometric} applied to $\mathcal Lp_w$ gives one
 constant $C_g\ge1$ for all its powers.
@@ -864,13 +862,13 @@ The constant is uniform in $m$ and $p$.
 Under \eqref{eq:rates} there is $C\ge1$ such that for every $m\ge1$
 and $X\in P_{mh}(K)$,
 \[
- R_K(X)\le C\delta^{5m}\widetilde R_K(X).
+ R_K(X)\le C\delta^{5m}\alpha_K(X).
 \]
 \end{lemma}
 \begin{proof}
 Use the largest of the constants in Proposition~\ref{prop:rate}
 for $z=\delta^j$, $0\le j\le t$. Suppose $X\ne0$ and put
-$\rho =\widetilde R_K(X)$. We have $1\le \rho \le V^m$ by
+$\rho =\alpha_K(X)$. We have $1\le \rho \le V^m$ by
 Lemmas~\ref{lem:rank} and~\ref{lem:geometric}. Take the least $j$
 with $\rho \le(\delta^j)^m$. Then $j\le t$ and
 $(\delta^j)^m\le \rho \delta^m$, also for $j=0$.
@@ -885,7 +883,7 @@ there is $N_0(K,\varepsilon)$ such that the conclusion of
 Theorem~\ref{thm:uniform} holds over $K$ for $N\ge N_0(K,\varepsilon)$.
 \end{theorem}
 
-\begin{proof}[Proof of Theorem~\ref{thm:point}]
+\begin{proof}
 Put $u=2^{\varepsilon/6}>1$. Since $d\le(h+1)^D$ by recording all
 letter counts, we can fix $h\ge1$ large enough that $d\le u^h$.
 Choose $\delta=u^h$ and then $t$ to meet \eqref{eq:rates}.
@@ -893,7 +891,7 @@ For $N=mh+r\ge h$, $0\le r<h$, apply Lemma~\ref{lem:grid} to each
 coefficient tensor in Lemma~\ref{lem:tail}. Their asymptotic ranks
 are at most that of $X$. Thus
 \[
- R_K(X)\le D^h C (u^5)^N \widetilde R_K(X).
+ R_K(X)\le D^h C (u^5)^N \alpha_K(X).
 \]
 For all sufficiently large $N$, the fixed factor $D^h C$ is at
 most $u^N$. This gives the asserted exponent.
@@ -907,15 +905,15 @@ elementary fact. If $x,y\ge0$ and $x^n\le C y^n$ for all $n\ge1$,
 then $x\le y$. This follows at $n=1$ when $y=0$ and from unbounded
 growth of powers of $x/y$ if $x>y>0$.
 
-The equality of asymptotic ranks below also follows from
-spectral duality and extension of spectral points
-\cite[Theorem 2.15 and Lemma 2.38(1)]{Zhou}. We give a direct
-proof using one power at a time.
+For the spectral approach to asymptotic rank see Strassen \cite{Strassen}.
+Over arbitrary fields the equality below also follows from spectral
+duality and extension of spectral points \cite[Theorem 2.15 and Lemma 2.38(1)]{Zhou}.
+We give a direct proof using one power at a time.
 
 \begin{lemma}\label{lem:descent}
 Extending scalars cannot increase rank or asymptotic rank. For any
 extension $E/K$ and a tensor $X$ over $K$, we have
-$\widetilde R_E(X)=\widetilde R_K(X)$.
+$\alpha_E(X)=\alpha_K(X)$.
 \end{lemma}
 \begin{proof}
 Apply the field embedding to each decomposition, including those of
@@ -940,18 +938,18 @@ lemma, and the same length suffices over $F$. Repeat the resulting
 decomposition $n$ times over $F$ before projecting.
 By local reindexing of the $an$ copies,
 \[
-    \widetilde R_K(X)^{an}\le R_K(X^{\boxtimes an})
+    \alpha_K(X)^{an}\le R_K(X^{\boxtimes an})
        \le [F:K]^k R_E(X^{\boxtimes a})^n .
 \]
 The extension degree is independent of $n$. Thus
-$\widetilde R_K(X)^a\le R_E(X^{\boxtimes a})$. Take the $a$th root
+$\alpha_K(X)^a\le R_E(X^{\boxtimes a})$. Take the $a$th root
 and the infimum over $a$.
 \end{proof}
 
 \begin{lemma}\label{lem:sum}
-Let $z\ge1$. If $\widetilde R_K(X_j)\le z$ for $1\le j\le b$, then
+Let $z\ge1$. If $\alpha_K(X_j)\le z$ for $1\le j\le b$, then
 \[
-   \widetilde R_K\Big(\sum_{j=1}^b a_j X_j\Big)\le b z
+   \alpha_K\Big(\sum_{j=1}^b a_j X_j\Big)\le b z
    \qquad(a_j\in K).
 \]
 \end{lemma}
@@ -985,7 +983,7 @@ In particular $\dim P_N(K)=|B|=\binom{D+N-1}{N}=p_N$.
 Let $E=\overline{\mathbb Q}$. For $z\ge1$ form the space
 \[
     W=\operatorname{span}_E S,\qquad
-    S=\{x\in E^B:\widetilde R_E(T(x))<z\}.
+    S=\{x\in E^B:\alpha_E(T(x))<z\}.
 \]
 The strict inequality lets us certify membership in $S$ using
 one finite power, whose exponent can depend on the input.
@@ -995,7 +993,7 @@ For $r=\dim W\le p_N$ there are profiles $b_1,\ldots,b_r$ and vectors
 $Y_1,\ldots,Y_r\in\mathbb Q^B$ such that
 \[
    x=\sum_{j=1}^r x(b_j)Y_j \quad(x\in W),
-   \qquad \widetilde R_{\mathbb Q}(T(Y_j))\le r z .
+   \qquad \alpha_{\mathbb Q}(T(Y_j))\le r z .
 \]
 \end{lemma}
 \begin{proof}
@@ -1019,7 +1017,7 @@ over $\mathbb Q$.
 
 \begin{lemma}\label{lem:specialize}
 Let $K$ be any field of characteristic zero. Every $x\in K^B$ with
-$\widetilde R_K(T(x))<z$ satisfies the same rational equations
+$\alpha_K(T(x))<z$ satisfies the same rational equations
 \[
     x(b)=\sum_j x(b_j)Y_j(b)\qquad(b\in B).
 \]
@@ -1065,7 +1063,7 @@ $\varepsilon$ gives $c_N\le\lceil 2^{\varepsilon N/2}\rceil
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:uniform}]
-For $X\ne0$, take $u=\widetilde R_K(X)\ge1$ in
+For $X\ne0$, take $u=\alpha_K(X)\ge1$ in
 Theorem~\ref{cor:generators}. The rank of $X$ over $K$ is bounded
 by the size of the generating set. Since $p_N\le(N+1)^D$, both
 $p_N^2$ and $c_N$ are at most $2^{\varepsilon N/2}$ for all
@@ -1075,11 +1073,10 @@ The zero tensor satisfies the bound as well.
 
 \section{Independent groups of positions}\label{sec:mixed}
 
-We now turn to the relative bound for words of prescribed content.
-In Section~\ref{sec:cost}, writing each shared index in binary will
-give a product of a fixed list of tensors with varying multiplicities.
-We first show how to group the factors into copies of one small
-block, leaving few unused factors.
+Writing the shared indices of Section~\ref{sec:cost} in binary
+gives products of fixed tensors with varying multiplicities.
+Proposition~\ref{prop:fixedmix} suffices for these products.
+Theorem~\ref{thm:mixed} also allows the tensors to vary in characteristic zero.
 
 \begin{lemma}\label{lem:round}
 Let $n_1,\ldots,n_b$ be nonnegative integers with
@@ -1142,7 +1139,7 @@ characteristic zero and all such $Y$,
 \]
 In particular this holds for mixed products
 $Y=\mathop{\boxtimes}\limits_{j=1}^b X_j^{\boxtimes n_j}$ even
-when the tensors $X_j$ vary with the multiplicities.
+when $K$ and the $X_j$ vary with the multiplicities.
 \end{theorem}
 
 \begin{proof}
@@ -1171,9 +1168,11 @@ the product of their entries.
 \end{proof}
 
 \begin{proposition}[Fixed tensors]\label{prop:fixedmix}
-Let $F$ be any field and fix tensors $X_1,\ldots,X_b$ over $F$.
-The same mixed-product estimate holds over all extensions $K/F$,
-with a common constant allowed to depend on the fixed tensors.
+Fix $k$-leg tensors $X_1,\ldots,X_b$ over any field $F$.
+For every $\varepsilon>0$ there is $C\ge1$ such that for all
+extensions $K/F$ and all integers $n_j\ge0$, the mixed product
+$Y=\boxtimes_{j=1}^b X_j^{\boxtimes n_j}$ satisfies
+$R_K(Y)\le C\,2^{\varepsilon\ell}\alpha_K(Y)$, where $\ell=\sum_j n_j$.
 \end{proposition}
 \begin{proof}
 It suffices to work over $F$ by Lemma~\ref{lem:descent}.
@@ -1202,7 +1201,7 @@ On leg $i$ let $\Omega_i$ be the set of words of length $N$ in an
 alphabet of size $d_i$ with specified letter counts. The counts can
 change with $N$. Write $X$ as a function on $\prod_i\Omega_i$.
 Simultaneous permutations of positions act on this product. In this section and the next, $K$ has
-characteristic zero and $X$ is invariant. Put $\alpha=\widetilde R_K(X)$.
+characteristic zero and $X$ is invariant. Put $\alpha=\alpha_K(X)$.
 
 \begin{lemma}\label{lem:emb}
 Independent linear maps on the legs do not increase either rank
@@ -1252,7 +1251,7 @@ of $X$ obtained by fixing the other words. Invariance makes $W_i$
 stable under position permutations, since acting on leg $i$ has
 the same effect as acting inversely on the other legs.
 
-\begin{lemma}\label{lem:flatten}
+\begin{lemma}[Standard flattening bound]\label{lem:flatten}
 For each $i$, $\dim W_i\le\alpha$.
 \end{lemma}
 \begin{proof}
@@ -1342,9 +1341,9 @@ After expanding each in its local tests, each product depends only
 on the union of the selected position sets.
 \end{proof}
 
-The averaging step in Lemma~\ref{lem:pins} used characteristic
-zero. The argument with disjoint pairs has the following consequence
-without that restriction.
+Averaging in Lemma~\ref{lem:pins} used characteristic zero.
+We record a separate consequence of the disjoint-pair argument
+valid in every characteristic.
 
 \begin{lemma}\label{lem:swap-vanishing}
 Let $K$ be any field and let $r$ be a nonnegative integer. Suppose $X$ is invariant on words of prescribed
@@ -1377,29 +1376,28 @@ at least $2^r$, a contradiction.
 We now turn locality into a sum of explicit invariant tensors.
 
 \begin{definition}\label{def:request}
-Write $I_i$ for the alphabet on leg $i$, fix a reference letter
-$z_i\in I_i$, and put $\Gamma=\prod_i I_i$. A request of type
-$\gamma\in\Gamma$ asks for letter $\gamma_i$ on each participating
-leg $i\in A_\gamma=\{i:\gamma_i\ne z_i\}$. It puts no condition on
-the other legs.
+Fix a reference letter $z_i\in I_i$ on each leg. A request of type
+$\gamma\in\mathcal A=\prod_i I_i$ asks for $\gamma_i$ on each leg in
+$A_\gamma=\{i:\gamma_i\ne z_i\}$, its participants.
+It imposes no condition on other legs.
 
-For $m\in\mathbb N^\Gamma$ make $m_\gamma$ labelled requests of type
-$\gamma$. Write $J_m$ for the set of all these labels and
-$|m|=\sum_\gamma m_\gamma$. Define $D_m(x)$ by counting assignments
-of one position to each label. Every request must hold at its assigned
-position, and two requests with a common participating leg must be
-assigned different positions. Interpret the count in $K$. We call $m$
-feasible if an assignment exists on some input. We keep the labels
-even on requests of the same type.
+For $m\in\mathbb N^{\mathcal A}$ take $m_\gamma$ labelled requests of
+each type $\gamma$. Let $J_m$ be their label set and
+$|m|=\sum_\gamma m_\gamma$ the number of requests.
+Define $D_m(x)$ to count in $K$ the assignments of a position to
+each label at which its request holds. Requests sharing a leg need
+distinct positions. Those with disjoint participant sets may share
+a position. Call $m$ feasible if some tuple of words
+$x\in\prod_i\Omega_i$ admits an assignment.
 \end{definition}
 
 \begin{theorem}\label{thm:incidence}
 Let $K$ have characteristic zero and let $X\in V(\Omega,K)$
 be invariant on words of prescribed contents. Suppose
 $\alpha_K(X)<2^r$ for a nonnegative integer $r$. For every choice
-of reference letters $z_i$, $X$ has a finite expansion with
-$c_m\ne0$, feasible $m$ and
-at least two participants in each request,
+of reference letters $z_i$, there is a finite set $S\subseteq\mathbb N^{\mathcal A}$
+of feasible vectors with at least two participants per request and
+coefficients $c_m\in K\setminus\{0\}$ such that
 \[
  X=\sum_{m\in S} c_m D_m,\qquad
  |m|\le 4r\sum_i d_i\quad(m\in S).
@@ -1408,7 +1406,7 @@ at least two participants in each request,
 \begin{proof}
 Let $u=4r\sum_i d_i$. By Theorem~\ref{thm:local}, it suffices to
 expand the averages under simultaneous permutations of functions
-depending on at most $u$ positions. At any one leg and position,
+depending on at most $\min(u,N)$ positions. At any one leg and position,
 the indicator of the reference letter is one minus the sum of the
 indicators of the other letters. Expanding point indicators with
 this identity, we need only consider products of requests at fixed
@@ -1461,12 +1459,10 @@ simultaneous position permutations. Each legal assignment uses distinct
 positions within a type, so every choice of sets has precisely
 $f_m=\prod_\gamma m_\gamma!$ labellings. Thus $D_m=f_m E_m$ over every
 field. The definition of $E_m$ involves no division in $K$.
-
 \end{definition}
 
 \begin{definition}\label{def:shared}
-Fix a
-positive integer $q$ and a dummy value $d_0\in[q]$. On each leg use
+Fix a positive integer $q$ (the width) and a dummy value $d_0\in[q]$. On each leg use
 the coordinate set $[q]^{J_m}$, with one slot per label. For
 $y\in[q]^{J_m}$ let $v_i(y)_j$ equal $y_j$ if leg $i$ participates
 in request $j$ and $d_0$ otherwise. With $e_v$ denoting a coordinate
@@ -1481,26 +1477,27 @@ the labels of the tensors $\sum_{y=1}^q\bigotimes_i e_{v_i(y)}$
 for their individual slots. In hypergraph language a label gives
 one hyperedge on its participating legs.
 See \cite{CVZ} for graph tensors and \cite[Lemma 2.31]{Zhou} for
-weighted hypergraphs. For ranks of disjointness tensors on three
-sets of prescribed sizes, see \cite[Theorem 4.1]{Bharadwaj}. Our
-estimates below keep the ranks of the shared-index tensors as parameters.
+weighted hypergraphs. In Bharadwaj's disjoint-triples problem
+\cite[Theorem 4.1]{Bharadwaj}, the exponent is a maximum over
+patterns of pairwise and triple sharing, with no triple sharing in
+characteristic two. Here we keep the ranks
+of $G_m(q)$ as parameters.
 
 \begin{proposition}\label{prop:chunks}
 Fix $m$ with at least two participants per request. For every field
 $K$, if $N\le Hq$ with $H,q$ positive integers, then
 \[
-  T(E_m)\le 2^{|\Gamma|H+|m|} T(G_m(q))
-  \qquad(T=R_K,\widetilde R_K).
+  T(E_m)\le 2^{DH+|m|} T(G_m(q))
+  \qquad(T=R_K,\alpha_K).
 \]
 \end{proposition}
 \begin{proof}
 Encode the positions injectively by pairs in $[H]\times[q]$.
-For each type keep the multiset of first digits, listing it in a
-fixed order for that multiset. For every position set choose once and
-for all one ordering of its pairs compatible with that list. The
-list and the resulting sequence of second digits recover the set,
-even when first digits repeat. All participating legs use the same
-rule for ordering pairs, including those with equal first digits.
+For each type record the multiset of first digits and fix a list
+representing it. For each position set choose an ordering of its
+pairs matching this list. The list and the sequence of second digits
+recover the set. All participating legs use the same ordering,
+including the same choices for repeated first digits.
 
 Fix the first-digit multisets. For each participating type a leg
 sees the entire sequence of second digits on the corresponding slots
@@ -1511,8 +1508,8 @@ these tests as local matrix entries counts each admissible choice once,
 since every type is tested by a participant. Thus each family of
 first-digit multisets gives a local image of $G_m(q)$. There are at most
 \[
- \prod_{\gamma\in\Gamma}\binom{H+m_\gamma-1}{m_\gamma}
- \le 2^{|\Gamma|H+|m|}
+ \prod_{\gamma\in\mathcal A}\binom{H+m_\gamma-1}{m_\gamma}
+ \le 2^{DH+|m|}
 \]
 such families. Apply Lemmas~\ref{lem:emb} and~\ref{lem:sum}.
 The same bound for $D_m$ follows by scalar multiplication.
@@ -1558,28 +1555,23 @@ apply Theorem~\ref{thm:mixed} directly.
 
 \section{Extracting shared indices}\label{sec:extract}
 
-Section~\ref{sec:cost} bounds both ranks of $E_m$ in terms of
-the corresponding ranks of $G_m(q)$. Given enough positions, we can also bound the
-two ranks of $G_m(q)$ by those of the entire input $X$.
-Several incidence tensors may be nonzero on the same word tuple.
-We separate them by local signed sums.
-
-We now specialize the free choice in Theorem~\ref{thm:incidence}.
-On each leg $i$ fix a reference letter $z_i$ occurring at least
-$\lfloor N/d_i\rfloor$ times. Such a letter exists by the pigeonhole
-principle. We use the notation
+To obtain lower bounds we recover $G_m(q)$ for maximal $m$ from
+a sum of incidence tensors with overlapping supports. We separate
+them by local signed sums. On each leg $i$ take a
+reference letter $z_i$ occurring at least $\lfloor N/d_i\rfloor$
+times, possible by the pigeonhole principle. Put
 \[
  d_\Sigma=\sum_i d_i,\qquad B=2^k d_\Sigma.
 \]
-For a positive length bound $u$, extraction uses $q\le N/(Bu)$.
-For the upper estimate we need $q\ge N/(2Bu)$ to apply
-Proposition~\ref{prop:chunks} with $H=2Bu$.
+Let $u$ be a nonnegative integer bounding the number of requests per term.
+For $u>0$, extraction requires $Buq\le N$, while
+Proposition~\ref{prop:chunks} with $H=2Bu$ needs $N\le2Buq$.
 
 \begin{proposition}[Extraction and uniqueness]\label{prop:extract}
 Let $K$ be any field. Fix the prescribed contents and the frequent
 reference letters above, and let $S$ be a nonempty finite set of
-feasible multiplicity vectors of length at most $u$, with at least
-two participants per request. For $X=\sum_{a\in S}c_a E_a$ with
+feasible multiplicity vectors $a$ with $|a|\le u$ and at least two
+participants per request. For $X=\sum_{a\in S}c_a E_a$ with
 $c_a\ne0$ and every positive integer $q$ with $Buq\le N$, each
 coordinatewise maximal $m\in S$ admits local linear maps with
 product $F_m$ such that $F_m(X)=c_mG_m(q)$. Thus
@@ -1587,9 +1579,8 @@ product $F_m$ such that $F_m(X)=c_mG_m(q)$. Thus
     R_K(G_a(q))\le R_K(X),\qquad
     \alpha_K(G_a(q))\le\alpha_K(X)\qquad(a\in S).
 \]
-When $Bu\le N$, all the eligible $E_a$ of length at most $u$
-are linearly independent. In characteristic zero this also holds
-for the $D_a$.
+When $Bu\le N$, the $E_a$ indexed by all such feasible vectors are
+linearly independent. In characteristic zero so are the $D_a$.
 \end{proposition}
 
 \begin{proof}
@@ -1615,10 +1606,10 @@ are enough reference letters even to fill the entire union of the
 domains. Changing a chosen point amounts to a swap within its domain.
 
 \emph{Local operations.}
-Keep the coordinates $y_{ij}$ as output indices. On each leg sum
-the input coefficients at the words just described over all its
-choices of $b_{ij}$, with the following rules at each $j$.
-View a bit vector as a subset of $[k]$.
+Keep $y_{ij}$ as output indices. The signed sum cancels contributions
+unless each domain $j$ has a single request covering all of $A_j$.
+On leg $i$ sum the input entries at these words over bit sets
+$b_{ij}\subseteq[k]$ as follows.
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item Every $b_{ij}$ must be contained in $O_j$. For $i\in O_j$
 require $i\in b_{ij}$.
@@ -1626,10 +1617,8 @@ require $i\in b_{ij}$.
 \item On leg $\ell_j$ multiply by
 $(-1)^{|O_j\setminus b_{\ell_j j}|}$.
 \end{itemize}
-An inadmissible choice has weight zero. All tests and weights
-factor over legs, so these formulas define a product of linear maps.
-Call the resulting operation $F_m$. We first evaluate it over
-$\mathbb Q$ on the labelled counts.
+Other choices have weight zero. Tests and weights factor over legs,
+giving a product $F_m$ of linear maps. Work first over $\mathbb Q$.
 
 \emph{Grouping the placements.}
 Evaluate $F_m$ on $D_{m'}$ for $m'\in S$. For each label of $m'$
@@ -1641,13 +1630,11 @@ chosen point is the only possible location of a nonreference
 letter in that domain on a given leg. Thus labels with the same tag
 must have disjoint participant sets.
 
-For a tagging satisfying these conditions, one further test
-determines its contribution. For each request tagged $j$, the pairs
-$(y_{ij},b_{ij})$ must coincide among its participants. This is
-necessary and sufficient and leaves precisely one placement, since
-every request has a participant. Different requests tagged with the same domain can use
-different points of that domain. We can therefore sum first over
-tags and then over bits satisfying the agreement tests.
+For each request tagged $j$, the pairs $(y_{ij},b_{ij})$ must agree
+among its participants. This remaining test suffices and forces one
+placement since every request has a participant. Separate requests
+may use different points in the same domain. Sum first over tags
+and then over bits satisfying these tests.
 
 \emph{Cancellation.}
 Suppose some domain $j$ lacks a single request covering all of $A_j$.
@@ -1685,11 +1672,10 @@ so this tagging contributes zero.
 \draw[->,thick] (5.2,-2.55) -- (7.95,-2.55)
   node[midway,above] {$h=1$};
 \end{tikzpicture}
-\caption{A cancelling pair for one domain, with four participants
-and $\ell_j=4$. One request has participants $\{1,3\}$, the
-other has participants $T=\{2,4\}$.
-Columns index bits. Toggling the two shaded entries preserves
-agreement within each request and reverses the sign.}
+\caption{Cancellation with $\ell_j=4$. The requests $\{1,3\}$ and
+$T=\{2,4\}$ cover all four legs only together. Columns index bits.
+Toggling the shaded entries preserves agreement within each request
+and reverses the sign.}
 \label{fig:cancel}
 \end{figure}
 
@@ -1706,15 +1692,15 @@ so it equals $O_j$. The other legs have their forced dummy
 coordinates and bit sets. This unique bit choice has weight one.
 Each surviving tagging thus contributes exactly $G_m(q)$.
 The type-preserving bijections number exactly
-$\nu_m=\prod_\gamma m_\gamma!$. Thus over $\mathbb Q$ we have
+$f_m=\prod_\gamma m_\gamma!$. Thus over $\mathbb Q$ we have
 \[
- F_m(D_m)=\nu_m G_m(q),\qquad F_m(D_a)=0\quad (m\not\le a).
+ F_m(D_m)=f_m G_m(q),\qquad F_m(D_a)=0\quad (m\not\le a).
 \]
 Dividing by the respective factorial products in $\mathbb Q$ gives
 $F_m(E_m)=G_m(q)$ and $F_m(E_a)=0$ for $m\not\le a$. Every
 coordinate on each side is an integer, since the maps use only
 signed sums and the entries are counts. The identities therefore
-hold in $\mathbb Z$ and pass to every field, even if $\nu_m$ maps
+hold in $\mathbb Z$ and pass to every field, even if $f_m$ maps
 to zero. Maximality gives $F_m(X)=c_mG_m(q)$.
 Rescale and use Lemma~\ref{lem:emb}. Every term lies below a
 maximal one, so Proposition~\ref{prop:graph} gives the two bounds.
@@ -1723,10 +1709,10 @@ nontrivial relation. Its image at a maximal term is nonzero.
 In characteristic zero the factorial products are invertible.
 \end{proof}
 
-\begin{theorem}[Ranks of short expansions]\label{thm:leading}
+\begin{theorem}[Ranks of incidence expansions]\label{thm:leading}
 Let $K$ be any field and consider the expansion in
 Proposition~\ref{prop:extract}. Suppose $u>0$ and $Buq\le N\le2Buq$.
-For $C_0=|\Gamma|(1+2B)+1$ and either $T=R_K$ or $T=\alpha_K$ we have
+For $C_0=D(1+2B)+1$ and either $T=R_K$ or $T=\alpha_K$ we have
 \[
  \max_{m\in S} T(G_m(q))\le T(X)
            \le 2^{C_0u}\max_{m\in S} T(G_m(q)).
@@ -1743,28 +1729,29 @@ fixed characteristic and all such expansions.
 \begin{proof}
 Proposition~\ref{prop:extract} gives the lower bound. For the upper
 bound take $H=2Bu$ in Proposition~\ref{prop:chunks} and use
-$|S|\le(u+1)^{|\Gamma|}\le 2^{u|\Gamma|}$. For asymptotic rank use
+$|S|\le(u+1)^{D}\le 2^{uD}$. For asymptotic rank use
 Lemma~\ref{lem:sum} with the common upper bound for the summands.
 The tensor $G_m(2)$ has asymptotic rank at least one. For binary
 widths, reindexing and Lemma~\ref{lem:power} give
 $\alpha_K(G_m(2^t))=\alpha_K(G_m(2))^t$, including $t=0$ by direct
-inspection. Apply Proposition~\ref{prop:graph} to the term of
-largest ordinary rank, then bound its binary asymptotic rank by
-$\lambda$.
+inspection. Choose $b\in S$ maximizing $R_K(G_b(q))$.
+Apply Proposition~\ref{prop:graph} to $G_b(q)$ and use
+$\alpha_K(G_b(2))\le\lambda$.
 \end{proof}
 
-The two maxima in the first estimate may be taken independently.
-In particular the comparison of ordinary ranks for bounded $u$
-does not require a constant-factor estimate of $R_K(G_m(q))$ by
-its asymptotic rank. To interpret the second estimate, set
-$\beta=\log_2\lambda$. If $u=\max_{m\in S}|m|$, then
-$2u/k\le\beta\le u$ by Proposition~\ref{prop:graph}. The logarithmic errors can now be made explicit.
+The first estimate takes separate maxima. For bounded $u$ the largest
+$R_K(G_m(q))$ determines $R_K(X)$ up to a constant factor.
+
+When $u=\max_{m\in S}|m|$, Proposition~\ref{prop:graph} gives
+$2u/k\le\log_2\lambda\le u$. For the lower bound use a term of
+length $u$, and for the upper bound use $|m|\le u$ for every term.
 
 \begin{corollary}[Leading terms]\label{cor:errors}
-For an expansion as in Proposition~\ref{prop:extract}, suppose
-$u=\max_{m\in S}|m|>0$ and $Bu\le N$. Choose the largest power
-of two $q=2^t$ with $Buq\le N$. Put $x=\log_2(N/u)$ and $C_1=C_0+\log_2(2B)$.
-Then
+For $X=\sum_{m\in S}c_m E_m$ as in Proposition~\ref{prop:extract},
+suppose $u=\max_{m\in S}|m|>0$ and $Bu\le N$. Take the largest power of two
+$q=2^t$ with $Buq\le N$. Put $\beta=\max_{m\in S}\log_2\alpha_K(G_m(2))$,
+$x=\log_2(N/u)$ and $C_1=C_0+\log_2(2B)$. With the constants
+of Theorem~\ref{thm:leading}, for every $\eta>0$ we have
 \[
  \begin{aligned}
  |\log_2\alpha_K(X)-\beta x|&\le C_1u,\\
@@ -1776,9 +1763,9 @@ $O(u)$ and $o(u\log(N/u))$, respectively.
 \end{corollary}
 \begin{proof}
 Width one is available since $Bu\le N$. By maximality $N<2Buq$,
-so $t\le x\le t+\log_2(2B)$. Thus replacing $\beta t$ by
-$\beta x$ costs at most $u\log_2(2B)$. Take logarithms in
-Theorem~\ref{thm:leading} and use $\alpha_K(X)\le R_K(X)$.
+so $t\le x\le t+\log_2(2B)$. Since $\beta=\log_2\lambda\le u$,
+replacing $\beta t$ by $\beta x$ costs at most $u\log_2(2B)$.
+Take logarithms in Theorem~\ref{thm:leading} and use $\alpha_K(X)\le R_K(X)$.
 For any $\varepsilon>0$ take $\eta=\varepsilon/2$.
 The second bound is at most $\varepsilon ux$ once
 $x\ge 2(C_1+\log_2 C_\eta)/\varepsilon$, since $u\ge1$.
@@ -1791,55 +1778,54 @@ uses characteristic zero.
 \begin{corollary}\label{cor:poly-support}
 Fix $k,d_i$ and a nonnegative integer $s$. For all sufficiently large
 $N$, uniformly over characteristic-zero fields, every invariant tensor
-of prescribed content with $\widetilde R_K(X)\le N^s$ has an expansion
+of prescribed content with $\alpha_K(X)\le N^s$ has an expansion
 in the $E_m$ with $|m|\le ks$. This holds for each choice of reference
 letters occurring at least $\lfloor N/d_i\rfloor$ times.
 \end{corollary}
 \begin{proof}
 Write $4^j\le N<4^{j+1}$ and take $r=2(j+1)s+1$, $q=2^{j+1}$.
-Then $\widetilde R_K(X)<2^r$ and $N\le q^2$.
+Then $\alpha_K(X)<2^r$ and $N\le q^2$.
 The incidence expansion and $D_m=f_m E_m$ yield a support with
 $|m|\le u=4r\sum_i d_i$. For large $j$ we have $Buq\le4^j$.
 Indeed $r\le (4s+1)j$ and $j^2\le 2^j$ for $j\ge4$ by induction.
 Extraction and the one-leg flattening bounds give, for every
 supported $m$,
 \[
- q^{2|m|}\le \widetilde R_K(G_m(q))^k
- \le\widetilde R_K(X)^k\le N^{sk}\le q^{2sk}.
+ q^{2|m|}\le \alpha_K(G_m(q))^k
+ \le\alpha_K(X)^k\le N^{sk}\le q^{2sk}.
 \]
 Since $q>1$, this proves the bound.
 \end{proof}
 
-For a fixed field and finitely many edge types with at least
-two participants each, the numbers
-$\log_2 \widetilde R_K(G_m(2))$ form a locally finite set, even when
-the participant sets vary. Indeed, a bound $A$ on this number gives
-$2^{2|m|}\le 2^{kA}$. There are only finitely many multiplicity vectors
-of bounded length and finitely many choices of participant sets.
+Fix $k$, a field and finitely many edge types with at least two participants each.
+The values of $\log_2\alpha_K(G_m(2))$, hence also of $\beta$ in
+Corollary~\ref{cor:errors}, form a locally finite set. An upper bound $A$
+gives $2^{2|m|}\le 2^{kA}$, leaving finitely many multiplicity vectors
+and choices of participant sets.
 
 \section{Relative comparison on word modules}\label{sec:relative}
 
 \begin{proof}[Proof of Theorem~\ref{thm:relative}]
 The zero tensor is immediate. Assume $X\ne0$ and write
-$\alpha=\widetilde R_K(X)\ge1$. The width needed to absorb the expansion cost will determine
-when to switch to Proposition~\ref{prop:dense}. We first estimate
-the cost of an expansion of maximum length $u>0$ when we can choose $q=2^t$ with
+$\alpha=\alpha_K(X)\ge1$. The width needed to absorb the expansion
+cost determines when to switch to Proposition~\ref{prop:dense}.
+First consider an expansion with $u=\max_{m\in S}|m|>0$ and $q=2^t$ such that
 \[
                Buq\le N\le 2Buq.
 \]
 Set $\eta=\varepsilon/(2k)$, take $C=C_\eta\ge1$ from
-Proposition~\ref{prop:graph}, and put $L=|\Gamma|(1+2B)+1$.
+Proposition~\ref{prop:graph} and use $C_0$ from Theorem~\ref{thm:leading}.
 Since we are in characteristic zero, the expansion in $D_m$
 is equivalent to one in $E_m$ with the same support.
 Theorem~\ref{thm:leading} gives
 \[
-  R_K(X)\le 2^{Lu} C\,2^{\eta t u}\alpha.
+  R_K(X)\le 2^{C_0u} C\,2^{\eta t u}\alpha.
 \]
-For a term of maximum length $u$, Propositions~\ref{prop:graph}
-and~\ref{prop:extract} also give $2^{tu}\le\alpha^k$.
+A term with $|m|=u$ gives $2^{tu}\le\alpha^k$ by
+Propositions~\ref{prop:graph} and~\ref{prop:extract}.
 Choose an integer $t_0\ge0$ such that
-$2^L C\le 2^{\eta t_0}$. If $t\ge t_0$, then
-$2^{Lu}C\le (2^L C)^u\le 2^{\eta t u}$ and hence
+$2^{C_0} C\le 2^{\eta t_0}$. If $t\ge t_0$, then
+$2^{C_0u}C\le (2^{C_0} C)^u\le 2^{\eta t u}$ and hence
 \[
             R_K(X)\le 2^{2\eta t u}\alpha
                      \le\alpha^{1+2k\eta}=\alpha^{1+\varepsilon}.
@@ -1906,9 +1892,9 @@ large $N$, uniformly over the contents and fields of characteristic zero.
 \end{lemma}
 \begin{proof}
 In Theorem~\ref{thm:incidence} take frequent reference letters.
-Every length is at most $4d_\Sigma j$. Thus for large $N$ we can
+Every term has $|m|\le4d_\Sigma j$. Thus for large $N$ we can
 use the fixed width $q=2^{kj}$ in Proposition~\ref{prop:extract}.
-A positive length would give $\alpha_K(X)\ge q^{1/k}=2^j$ by
+A term with $|m|>0$ would give $\alpha_K(X)\ge q^{1/k}=2^j$ by
 Proposition~\ref{prop:graph}. The empty list gives the constant
 array $1$.
 \end{proof}
@@ -1952,42 +1938,40 @@ where $3\eta+\eta^2\le4\eta$. The bound at $S_0$ is immediate.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bases}]
-Fix $\varepsilon>0$ and use Lemma~\ref{lem:layers} for each content tuple.
+Fix $\varepsilon>0$. Apply Lemma~\ref{lem:layers} to each content tuple.
 For full words, take the union of the zero extensions at each stage.
-This preserves rank one by Lemma~\ref{lem:emb} and costs at most a
-factor $L_N$. Restriction to each tuple preserves invariance and cannot
-increase asymptotic rank. One stage thus covers all restrictions,
-whose zero extensions sum to the input.
+This preserves rank one by Lemma~\ref{lem:emb} and costs a factor at most
+$L_N$. Restriction preserves invariance and cannot increase asymptotic
+rank, so one stage covers all restrictions. Their zero extensions sum to the input.
 
-In either setting, with ambient dimension $h$, scan the sets in
-order from $S_0$ to $S_h$. Keep a term precisely when it is
+In either setting, with ambient dimension $M$, scan the sets in
+order from $S_0$ to $S_M$. Keep a term precisely when it is
 independent over $\mathbb Q$ of the preceding terms. Complete the
 list to a basis using pure coordinate tensors. After each stage the
 retained prefix spans the entire set at that stage, also after
 extending scalars. For a nonzero input take $2^r\le\alpha<2^{r+1}$.
-Since $2^r\le R_K(X)\le h$ and $r<2^r$, we have $b(r)\le h$.
+Since $2^r\le R_K(X)\le M$ and $r<2^r$, we have $b(r)\le M$.
 The stage $b(r)$ therefore suffices and has the required cost with
 exponent $1+\varepsilon$. The zero input uses the empty prefix.
 The inverse of the rational basis matrix gives fixed linear forms
 for the coordinates, which extend to every $K$ and vanish beyond
 the indicated prefix.
 
-Apply the construction for $\varepsilon=1/(s+1)$, $s=0,1,\ldots$.
-At each sufficiently large $N$ take the largest $s\le N$ whose
-starting length has been reached and set $\delta_N=1/(s+1)$.
-Set $\delta_N=1$ at the finitely many earlier lengths.
+For $s=0,1,\ldots$ take $\varepsilon=1/(s+1)$. Lemma~\ref{lem:layers}
+gives a threshold $N_s$ uniform over all contents. At each $N$ use
+the basis for the largest $s\le N$ with $N_s\le N$ and set
+$\delta_N=1/(s+1)$. If none exists, set $\delta_N=1$.
 Every fixed $s$ is eventually eligible, hence $\delta_N\to0$.
 
-At $\alpha\le1$ the first $L_N$ terms in the full-space construction
-suffice. Conversely the indicators of the content tuples are
-nonzero pure tensors with disjoint supports. These $L_N$ invariant
-tensors have asymptotic rank one and are linearly independent, so
-every common generating set needs at least $L_N$ members.
+For full words at $\alpha\le1$ the first $L_N$ terms suffice.
+The $L_N$ content indicators are invariant pure tensors of asymptotic
+rank one. Their disjoint nonempty supports give linear independence,
+proving the lower bound.
 \end{proof}
 
 \begin{example}[Why prescribed contents matter]\label{ex:w}
-For $N\ge1$ let $e_0,e_1$ be the coordinate vectors of the all-zero
-and all-one binary words. Over any field of characteristic zero put
+Let $e_0,e_1$ be the coordinate vectors of the constant binary words of length $N\ge1$.
+In characteristic zero take the classical $W$ tensor
 \[
   W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+
        e_0\otimes e_0\otimes e_1.
@@ -2008,26 +1992,26 @@ The flattening gives $\alpha_K(W)\ge2$. For $t\ne0$ the tensor
 \[
         \frac{(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}}{t}
 \]
-has rank at most two, and it extends to a polynomial of degree
-two with constant term $W$. Its $n$th Kronecker power has degree at
-most $2n$. Interpolation at $2n+1$ distinct nonzero points gives
+has rank at most two and extends to a quadratic polynomial with
+constant term $W$. Its $n$th Kronecker power has degree at most $2n$.
+Interpolation at $2n+1$ distinct nonzero points gives
 $R_K(W^{\boxtimes n})\le(2n+1)2^n$. Taking roots gives
-$\alpha_K(W)=2$. In particular $2^{3/2}<3$.
+$\alpha_K(W)=2$, so $R_K(W)>\alpha_K(W)^{3/2}$.
 \end{example}
 
 \section*{Formal proofs}
 
-The \href{https://github.com/ixixi/invariant-tensor-rank}{project}
-uses Lean 4.35.0 and Mathlib
-\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
-Run \texttt{lake build} and \texttt{lake env lean checks/Verify.lean}
-to print declarations and their axiom dependencies, all drawn from
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-Fields and value groups range over arbitrary fixed universes.
-In Corollary~\ref{cor:errors} we start from the expansion and verify
-the maximal dyadic width, both logarithmic bounds and the cutoff for each
-$\varepsilon$. We also prove finite selection over infinite fields
-using valuations along lines. Table~\ref{tab:formal} gives selected results.
+{\small\raggedright
+The Lean proofs are available at \url{https://github.com/ixixi/invariant-tensor-rank}
+(commit \texttt{dabe3418d0d8}).
+The sources use Lean 4.35.0 and Mathlib \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+Run \mbox{\texttt{lake build}} and \mbox{\texttt{lake env lean checks/Verify.lean}} to list
+declarations and axiom dependencies (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). Fields and value groups range over arbitrary fixed universes.
+Table~\ref{tab:formal} lists selected declarations for the numbered results. For Corollary~\ref{cor:errors}
+we verify the maximal dyadic width, both log bounds, the cutoff for each
+$\varepsilon$ and the asymptotic estimates. A separate proof via valuations along lines gives finite selection
+over infinite fields without the bounds on $|F|$.\par}
 
 \begin{table}[!t]
 \centering\footnotesize\renewcommand{\arraystretch}{0.95}
@@ -2074,8 +2058,9 @@ Example~\ref{ex:w} & \texttt{Witness.word\_witness}\\
 \paragraph{AI assistance.}
 OpenAI Codex assisted with proofs, formalization, writing and verification.
 ChatGPT reviewed an earlier draft and proposed extensions including the ordered bases.
+Editing also drew on a summary of comments attributed to Claude and Gemini.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \small\raggedright\setlength{\itemsep}{1pt}
 \bibitem{ACMW}
 J.~Alman, A.~Conner, M.~Micha{\l}ek and V.~Vassilevska Williams.
@@ -2105,7 +2090,8 @@ Asymptotic tensor rank is characterized by polynomials.
 \bibitem{CVZ}
 M.~Christandl, P.~Vrana and J.~Zuiddam.
 Asymptotic tensor rank of graph tensors: beyond matrix multiplication.
-\href{https://arxiv.org/abs/1609.07476}{arXiv:1609.07476}.
+\emph{Computational Complexity} 28 (2019), 57--111.
+\href{https://doi.org/10.1007/s00037-018-0172-8}{doi:10.1007/s00037-018-0172-8}.
 
 \bibitem{KM}
 P.~Kaski and M.~Micha{\l}ek.
@@ -2115,8 +2101,13 @@ A universal sequence of tensors for the asymptotic rank conjecture.
 
 \bibitem{Stacks}
 The Stacks Project Authors.
-\emph{The Stacks Project}, Section 10.50, Valuation rings.
-\href{https://stacks.math.columbia.edu/tag/00I8}{Tag 00I8}.
+\emph{The Stacks Project}, Lemma 10.50.2.
+\href{https://stacks.math.columbia.edu/tag/00IA}{Tag 00IA}.
+
+\bibitem{Strassen}
+V.~Strassen. The asymptotic spectrum of tensors.
+\emph{J. Reine Angew. Math.} 384 (1988), 102--152.
+\href{https://doi.org/10.1515/crll.1988.384.102}{doi:10.1515/crll.1988.384.102}.
 
 \bibitem{SH}
 I.~Swanson and C.~Huneke.
