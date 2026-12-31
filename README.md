@@ -27,6 +27,14 @@ For every $\varepsilon>0$ and all $N\ge N_0(\varepsilon)$, the full word spaces 
 
 ## Guide to the proofs
 
+The Lean 4 proofs of the uniform rank bounds and common rank-one bases
+assume no unproved external theorems. In particular,
+[Tensor.arbitrary_extension](InvariantTensorRank/Extension.lean) proves
+invariance of asymptotic rank under scalar extension directly, without
+the spectral duality argument cited in the paper. The
+[axiom checks](checks/Verify.lean) show that each proof uses at most the
+three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 The declarations below are in the namespace `InvariantTensorRank`.
 
 - [Ordered.lean](InvariantTensorRank/Ordered.lean) and
@@ -108,6 +116,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 The verification file prints types, declarations and axiom
-dependencies. The proofs use only `propext`, `Classical.choice` and
-`Quot.sound`. The preprint describes the assistance provided by
+dependencies. The preprint describes the assistance provided by
 OpenAI Codex and ChatGPT.
