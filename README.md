@@ -4,6 +4,8 @@
 
 Can one order a rank-one basis **before seeing the tensor** so that every low-rank input uses only a short initial segment? For permutation-invariant tensors, even the asymptotic rank controls how far into the basis one needs to go.
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. The proofs assume no unproved external theorems. The [axiom checks](checks/Verify.lean) report no transitive axiom dependencies beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 Fix $k\ge 2$ alphabets of sizes $d_i\ge 1$. Each index of a tensor is a word of length $N$. We require the entries to be unchanged when the same permutation of positions acts on every word. On each leg prescribe a content, the number of occurrences of each letter. Write $R_K$ for rank over a field $K$ of characteristic zero and $\alpha_K(X)$ for the asymptotic rank obtained by taking Kronecker powers of $X$ with $N$ fixed.
 
 For every sufficiently large $N$ and every choice of contents there is an ordered **rational rank-one basis of the ambient space**. Writing $D$ for the ambient dimension, every invariant $X$ over every such $K$ satisfies
@@ -27,13 +29,10 @@ For every $\varepsilon>0$ and all $N\ge N_0(\varepsilon)$, the full word spaces 
 
 ## Guide to the proofs
 
-The Lean 4 proofs of the uniform rank bounds and common rank-one bases
-assume no unproved external theorems. In particular,
-[Tensor.arbitrary_extension](InvariantTensorRank/Extension.lean) proves
-invariance of asymptotic rank under scalar extension directly, without
-the spectral duality argument cited in the paper. The
-[axiom checks](checks/Verify.lean) show that each proof uses at most the
-three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+For invariance of asymptotic rank under scalar extension,
+[Tensor.arbitrary_extension](InvariantTensorRank/Extension.lean) follows
+the paper’s direct proof by specializing a decomposition of one tensor
+power at a time. The paper also cites a separate proof via spectral duality.
 
 The declarations below are in the namespace `InvariantTensorRank`.
 
