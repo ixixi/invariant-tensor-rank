@@ -1,0 +1,255 @@
+version: v0.4
+project:
+  name: Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors
+  description: >-
+    Fix k ≥ 2 finite nonempty alphabets. A tensor has one word of length N
+    on each leg. We require invariance under simultaneous permutations of
+    the positions and work over fields of characteristic zero. Write R for
+    tensor rank and α for asymptotic rank, taking Kronecker powers with N
+    fixed. For large N and any prescribed letter counts, the ambient space
+    has an ordered rational rank-one basis in which each invariant tensor
+    uses only the first floor(α^(1+δ_N)) vectors. The positive sequence δ_N
+    tends to zero uniformly in the counts, field and tensor. The basis works
+    at every rank threshold. The relative rank bound also holds on subspaces
+    when the image is invariant. For full words the prefix length gains a
+    factor L_N inside the floor, where L_N counts tuples of letter counts.
+    At α ≤ 1, L_N generators are necessary and sufficient for large N.
+    Invariant binary examples have R = 3 and α = 2 at every positive length.
+    Nevertheless, R ≤ 2^(εN) α holds for every ε > 0 and all sufficiently
+    large N on full words, uniformly over fields and inputs. The same cutoff
+    bounds the N-th roots of ranks of powers by 2^ε times the asymptotic
+    rank of the base tensor. At each length and threshold t ≥ 1 a common
+    rational rank-one family of size at most p_N² c_N t spans a space
+    containing the invariant inputs with α ≤ t, where p_N is the invariant
+    dimension and the positive integers c_N grow subexponentially.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+classification:
+  arxiv: [math.RA, math.CO, cs.CC]
+  msc2020: [15A69, 15A72, 68R15]
+sources:
+  - title: Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors
+    type: paper
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25763441
+    location: Theorems 1.1, 1.2, 1.3 and 1.5, Corollary 1.4 and Example 15.4
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The paper and Lean proofs were developed together. The same preprint
+      is listed at https://hexagonmath.org/abs/2612.11431v1.
+  - title: Integral Closure of Ideals, Rings, and Modules
+    type: book
+    authors: [I. Swanson, C. Huneke]
+    id: https://www.math.purdue.edu/~iswanso/book/SwansonHuneke.pdf
+    location: Propositions 5.2.1 and 5.2.5 and Theorem 6.8.3
+    relationship: adapts
+    note: >-
+      Section 3 of the paper uses the Rees algebra description of integral
+      closure. It derives a valuative criterion with a free radius and
+      uses finite generation to obtain a fixed loss in the exponent.
+  - title: The Stacks Project
+    type: other
+    authors: [The Stacks Project Authors]
+    id: https://stacks.math.columbia.edu/tag/00IA
+    location: Lemma 10.50.2
+    relationship: background
+    note: >-
+      The existence of a dominating valuation ring enters the ring
+      criterion in Section 3. The Lean proofs use mathlib.
+  - title: A universal sequence of tensors for the asymptotic rank conjecture
+    type: paper
+    authors: [P. Kaski, M. Michałek]
+    id: https://doi.org/10.4230/LIPIcs.ITCS.2025.64
+    location: Lemma 17 and Corollary 38
+    relationship: background
+    note: >-
+      The comparison with maxima over basis elements and invariant Specht
+      tensors motivates asking for a bound for each individual input.
+  - title: Asymptotic tensor rank is characterized by polynomials
+    type: paper
+    authors: [M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, J. Zuiddam]
+    id: https://arxiv.org/abs/2411.15789v2
+    location: Theorems 1.2 and 2.2 and Lemma 2.3
+    relationship: background
+    note: >-
+      Section 1.2 compares the role of spans of powers and the need for
+      a uniform cutoff when the input varies.
+related_formalizations:
+  - id: https://github.com/ixixi/invariant-tensor-rank/tree/5a7ea1e71389302c3848f686ccb649dfc99b677a
+    relationship: builds-on
+    note: >-
+      This revision contains the paper and the original Lean proofs.
+      The comparison presents selected results with self-contained
+      definitions and applies the proofs from the same development.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: >-
+      The development uses mathlib for finite combinatorics, linear algebra,
+      real powers, valuations, field extensions and commutative algebra.
+status:
+  scope: >-
+    Counts cover the eight selected proofs and their definitions and
+    dependencies. The eight intentional holes in PalomarA1.Challenge are
+    excluded. Additional results from the paper are outside the comparison.
+    Section 1.2 discusses related work. Overall priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PalomarA1.ordered_content
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.ordered_words
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.optimal_count
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.relative
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.relative_subspaces
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.uniform_and_powers
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.common_generators
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA1.binary_witness
+      file: PalomarA1/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        Lean 4.35.0, Lake and mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
+        GPT-6 prepared the comparison. The original paper credits OpenAI
+        Codex for work on proofs, formalization, writing and verification.
+    - method: other
+      framework: ChatGPT
+      tool_setup: >-
+        Reviewed an earlier draft and proposed extensions including
+        the ordered bases. The paper gives no specific model version.
+    - method: other
+      framework: Editorial feedback
+      tool_setup: >-
+        Editing drew on a summary of comments attributed to Claude and
+        Gemini. The paper does not identify specific versions.
+  notes: >-
+    YURI ODAGIRI directed the project. AI systems generated most of the
+    work. The paper and the Zenodo record describe the contributions.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The human contributor checked and understood some parts of the work.
+    Only AI agents reviewed the Lean code. The reviews of the paper and
+    the original proofs preceded preparation of the comparison files.
+fidelity:
+  divergences: >-
+    For the ordered bases and the relative bounds, Lean permits any
+    nonempty finite set of legs and nonempty finite alphabets. The paper
+    fixes at least two legs. The uniform comparison, the bound on powers
+    and the separate common generator result require only finiteness in
+    Lean. The latter includes length zero. Basis indices start at zero
+    in Lean and are incremented by one for the vanishing test. Zero inputs
+    are allowed. The comparison gives no effective cutoff or algorithm to
+    find the bases. Its last statement expresses the existence of the
+    counterexample, with the particular tensor supplied by the proof.
+acknowledgements: >-
+  The proofs use Lean and mathlib. The original preprint and its LaTeX
+  source are available under CC BY 4.0.
+alignment:
+  namespace: PalomarA1
+  statements:
+    - source: Theorem 1.1, prescribed contents
+      lean: PalomarA1.ordered_content
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        The exponent sequence and cutoff precede the contents. One
+        rational rank-one basis per length and content tuple works over
+        all characteristic-zero fields. At every t ≥ α the rational
+        coordinate forms reconstruct the input and vanish at positions
+        beyond t^(1+δ_N).
+    - source: Theorem 1.1, full words
+      lean: PalomarA1.ordered_words
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        For all sufficiently large lengths one rational basis of the
+        full ambient space works with the position bound L_N t^(1+δ_N).
+    - source: Theorem 1.1, sharpness at threshold one
+      lean: PalomarA1.optimal_count
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        L_N is the product of binomial coefficients counting content
+        tuples. For every length and field, every finite family spanning
+        the invariant inputs with α ≤ 1 has at least L_N members. A smaller
+        family would necessarily be finite. A rational rank-one family
+        attains this bound for large N over all characteristic-zero fields.
+    - source: Theorem 1.2, prescribed contents
+      lean: PalomarA1.relative
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        For each ε > 0 the bound R ≤ α^(1+ε) has one starting length
+        for all prescribed contents and all fields of characteristic zero.
+    - source: Theorem 1.2, subspaces
+      lean: PalomarA1.relative_subspaces
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        The estimate holds on the original tensor if its image under
+        injective linear maps into the prescribed word spaces is invariant.
+        The subspaces need not be stable under permutations.
+    - source: Theorem 1.3 and Corollary 1.4
+      lean: PalomarA1.uniform_and_powers
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        For every ε > 0 one positive cutoff suffices for R ≤ 2^(εN) α
+        on invariant full-word inputs and for the N-th root bound
+        R(T^⊠N)^(1/N) ≤ 2^ε α(T) for arbitrary T in the base format.
+        The characteristic-zero field and T may vary with N.
+    - source: Theorem 1.5
+      lean: PalomarA1.common_generators
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        Choose one positive integer sequence c_N with subexponential
+        growth before N and t ≥ 1. The rational rank-one family can
+        depend on N and t. It has size at most p_N² c_N t, with p_N
+        equal to binom(N + D − 1, N) for D the product of alphabet sizes.
+        Its scalar extensions work over all fields of characteristic zero.
+    - source: Example 15.4, failure on full words
+      lean: PalomarA1.binary_witness
+      module: PalomarA1.Solution
+      status: proved
+      note: >-
+        Over every field of characteristic zero and for every N ≥ 1,
+        some invariant three-leg binary tensor has R = 3, α = 2 and
+        α^(3/2) < R. The proof uses the classical W tensor on constant words.

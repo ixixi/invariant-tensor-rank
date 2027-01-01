@@ -23,7 +23,7 @@ $$
 W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1
 $$
 
-has $R_K(W)=3$ and $\alpha_K(W)=2$. Thus even the individual bound $R_K(X)\le\alpha_K(X)^{3/2}$ fails. For full words, multiplying the expression inside the floor by the number $L_N=\prod_i\binom{N+d_i-1}{N}$ of content tuples gives a valid prefix bound for large $N$. At $\alpha_K(X)\le1$ exactly $L_N$ common generators are necessary and sufficient.
+has $R_K(W)=3$ and $\alpha_K(W)=2$. Thus even the individual bound $R_K(X)\le\alpha_K(X)^{3/2}$ fails. For full words, multiplying the expression inside the floor by the number $L_N=\prod_i\binom{N+d_i-1}{N}$ of content tuples gives a valid prefix bound for large $N$. At $\alpha_K(X)\le1$, exactly $L_N$ common generators are necessary and sufficient for all sufficiently large $N$.
 
 For every $\varepsilon>0$ and all $N\ge N_0(\varepsilon)$, the full word spaces still satisfy $R_K(X)\le 2^{\varepsilon N}\alpha_K(X)$ uniformly over $K$ and invariant $X$. A separate result covers every $N\ge1$. There are positive integers $c_N=2^{o(N)}$ such that for each real $u\ge1$, at most $p_N^2 c_N u$ rational rank-one tensors suffice to span all these inputs with $\alpha_K(X)\le u$ after scalar extension. Here $p_N$ is the dimension of the invariant subspace.
 
@@ -102,6 +102,51 @@ The declarations below are in the namespace `InvariantTensorRank`.
   Theorem 13.2. [Balanced.lean](InvariantTensorRank/Balanced.lean)
   applies the comparison to balanced tripartitioning.
 
+## Palomar comparison
+
+The [configuration](comparator.json) selects eight statements in
+[PalomarA1.Challenge](PalomarA1/Challenge.lean). Its imports come from
+mathlib. [PalomarA1.Solution](PalomarA1/Solution.lean) uses the paper's
+proofs. The two modules declare the same names and should be loaded
+separately. The [metadata](formalization.yaml) records sources, scope
+and the role of AI.
+
+| Declaration in `PalomarA1` | Paper | What is compared |
+| --- | --- | --- |
+| `ordered_content` | Theorem 1.1 | Prescribe the contents. One rational rank-one basis gives the coordinate expansion and the prefix bound at every threshold. |
+| `ordered_words` | Theorem 1.1 | For full words the prefix bound has the extra factor $L_N$. |
+| `optimal_count` | Theorem 1.1 | Formula for $L_N$, lower bound over any field at every length, and attainment by one rational family over all characteristic-zero fields for large $N$. |
+| `relative` | Theorem 1.2 | With prescribed contents, $R_K(X)\le\alpha_K(X)^{1+\varepsilon}$ for each $\varepsilon>0$ and all sufficiently large $N$. |
+| `relative_subspaces` | Theorem 1.2 | The same bound holds for any tensor mapped to an invariant one by an injective linear map on each leg into the prescribed spaces. |
+| `uniform_and_powers` | Theorem 1.3 and Corollary 1.4 | One cutoff works both for the full-word bound and for $R_K(T^{\boxtimes N})^{1/N}\le 2^\varepsilon\alpha_K(T)$ for every $T$. |
+| `common_generators` | Theorem 1.5 | The rational family may depend on $N$ and $u$, and the sequence $c_N$ works for all thresholds $u\ge1$. |
+| `binary_witness` | Example 15.4 | The existence of a full-word counterexample with ranks three and two at every positive length. The proof uses the displayed $W$. |
+
+Here rank counts products over all legs, allowing a scalar coefficient.
+The standard basis indexes each leg by words. The index `j` of a basis
+vector starts at zero in Lean, so `Prefix` tests its position `j.val + 1`.
+A threshold equal to the asymptotic rank is allowed. For ordered bases
+and relative comparison the Lean statements allow any nonempty finite
+set of legs with nonempty finite alphabets. The two full-word bounds
+`uniform_and_powers` and `common_generators` only require finiteness.
+The generator bound includes length zero in Lean. The comparison includes
+zero inputs. The lower bound in `optimal_count` quantifies over finite
+spanning sets, since any set with fewer than $L_N$ elements is finite.
+The other sections of the paper provide proofs and further results outside
+the eight statements.
+
+To compile the modules separately and then compare the eight statements, run
+
+```sh
+lake build PalomarA1.Challenge
+lake build PalomarA1.Solution
+lake comparator --config=comparator.json
+```
+
+The eight intentional `sorry` placeholders are confined to the Challenge.
+The Solution and the main development are independent of it. Comparator
+permits only `propext`, `Classical.choice` and `Quot.sound` for the proofs.
+
 ## Verification
 
 Use the Lean toolchain specified in `lean-toolchain` and the dependencies
@@ -117,3 +162,11 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 The verification file prints types, declarations and axiom
 dependencies. The preprint describes the assistance provided by
 OpenAI Codex and ChatGPT.
+
+## License
+
+The project's own code is available under the [Apache License 2.0](LICENSE).
+The [paper](paper/main.pdf) and its [LaTeX source](paper/main.tex) retain
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as in the
+[archived preprint](https://doi.org/10.5281/zenodo.25763441).
+Dependencies retain their respective licenses.

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PalomarA1.Challenge",
+  "solution_module": "PalomarA1.Solution",
+  "theorem_names": [
+    "PalomarA1.ordered_content",
+    "PalomarA1.ordered_words",
+    "PalomarA1.optimal_count",
+    "PalomarA1.relative",
+    "PalomarA1.relative_subspaces",
+    "PalomarA1.uniform_and_powers",
+    "PalomarA1.common_generators",
+    "PalomarA1.binary_witness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
